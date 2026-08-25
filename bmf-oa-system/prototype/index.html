@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B.M.F 政务OA — 指挥辅助与机关办公自动化</title>
+<style>
+  /* =====================================================
+     B.M.F OA 原型 — 纯 HTML / CSS，零 JS，零依赖
+     交互全部使用原生机制：:target、:checked、<details>。
+     仅中文界面。离线可用。
+     ===================================================== */
+  :root{
+    /* 方正简洁 · 军事政权办公风格：直角、硬边、克制阴影、高对比 */
+    --bg:#ececea; --surface:#ffffff; --surface-2:#f5f5f3;
+    --ink:#1a1a18; --ink-strong:#000; --muted:#5c5c57;
+    --border:#c9c7c0; --border-strong:#1a1a18;
+    --army:#22351a; --army-dark:#121d0c; --army-soft:#eef1ea;
+    --accent:#6d531c; --danger:#9c2c1b; --ok:#2f6b3d;
+    --radius:0; /* 全直角 */
+    --shadow:0 1px 0 rgba(0,0,0,.06);
+    --shadow-lift:0 6px 18px rgba(0,0,0,.14); /* 仅 hover 提拉起用，保持克制 */
+    --font:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;}
+
+  /* ---------- 登录（默认封面层，CSS :target 切换） ---------- */
+  .app{max-width:1200px;margin:0 auto;padding:22px;}
+  .login-card{max-width:400px;margin:60px auto;background:var(--surface);border:2px solid var(--border-strong);border-top:8px solid var(--army);padding:36px 32px;box-shadow:var(--shadow-lift);}
+  .login-card h1{font-size:22px;margin-bottom:4px;}
+  .login-card .sub{color:var(--muted);font-size:13px;margin-bottom:22px;}
+  .login-card label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;}
+  .login-card input{width:100%;padding:11px 12px;border:1.5px solid var(--border-strong);font-size:15px;border-radius:0;}
+  .login-card input:focus{outline:none;background:var(--surface-2);border-color:var(--army);}
+  .btn{display:inline-block;text-decoration:none;border:1.5px solid var(--border-strong);border-radius:0;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;text-align:center;letter-spacing:.02em;transition:background .15s,color .15s,border-color .15s;}
+  .btn:hover{border-color:var(--ink-strong);}
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--army);}
+  .btn-ghost{background:var(--surface);color:var(--ink);}
+  .btn-ghost:hover{background:var(--army-soft);border-color:var(--army);color:var(--army-dark);}
+  .btn-block{width:100%;}
+  .login-hint{margin-top:16px;font-size:12px;color:var(--muted);text-align:center;}
+
+  /* ===== 主界面 =====
+     登录/系统 门控（零 JS）：
+     - 默认（无锚点）：只显示登录封面，隐藏系统。
+     - 进入任一模块（:target）：隐藏登录封面，显示系统。
+     - 点击「退出系统」→ 回到非面板锚点 → 无 :target → 系统隐藏、登录封面重现。 */
+  #console{display:none;}
+  body:has(.panel:target) #console{display:block;}
+
+  /* 登录封面：默认显示；一旦进入某个模块（:target）即隐藏。 */
+  #login{display:block;}
+  body:has(.panel:target) #login{display:none;}
+
+  .topbar{display:flex;align-items:center;gap:18px;background:var(--ink-strong);color:#fff;padding:14px 22px 12px;border-bottom:4px solid var(--army);flex-wrap:wrap;}
+  .topbar .brand{font-weight:800;letter-spacing:.04em;font-size:17px;border-right:1px solid rgba(255,255,255,.25);padding-right:18px;line-height:1.15;}
+  .topbar .brand small{display:block;font-weight:400;font-size:10.5px;opacity:.75;letter-spacing:.18em;margin-top:1px;}
+  .topbar .user{margin-left:auto;font-size:13px;opacity:.95;}
+  .topbar .user b{color:#fff;}
+
+  /* 顶栏快捷菜单：方正、贴合黑色头部 */
+  .quick{position:relative;}
+  .quick summary{cursor:pointer;list-style:none;border:1px solid rgba(255,255,255,.45);padding:7px 14px;font-weight:700;font-size:13px;color:#fff;line-height:1;}
+  .quick summary:hover{background:rgba(255,255,255,.12);}
+  .quick summary::-webkit-details-marker{display:none;}
+  .quick[open] summary{background:rgba(255,255,255,.15);}
+  .quick-body{position:absolute;right:0;top:100%;margin-top:6px;background:#fff;border:1.5px solid var(--border-strong);box-shadow:var(--shadow-lift);z-index:60;display:grid;gap:0;min-width:200px;}
+  .quick-body .btn{border:none;border-bottom:1px solid var(--border);border-radius:0;padding:11px 16px;text-align:left;color:var(--ink);background:transparent;}
+  .quick-body .btn:last-child{border-bottom:none;}
+  .quick-body .btn:hover{background:var(--army-soft);color:var(--army-dark);border-left:4px solid var(--army);}
+
+  .frame{display:flex;gap:0;margin-top:0;align-items:stretch;border:1px solid var(--border);background:var(--surface);}
+  .sidebar{flex:0 0 224px;background:var(--surface);border-right:2px solid var(--border-strong);}
+  .sidebar .grp{padding:14px 16px 6px;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:800;text-transform:uppercase;border-bottom:1px solid var(--border);}
+  .sidebar nav a{display:flex;align-items:center;gap:9px;padding:12px 18px;text-decoration:none;color:var(--ink);font-size:14px;border-left:4px solid transparent;border-bottom:1px solid var(--border);transition:background .15s,border-color .15s,color .15s;}
+  .sidebar nav a:hover{background:var(--army-soft);border-left-color:var(--army);color:var(--army-dark);}
+  .sidebar nav a[badge]{position:relative;}
+  .content{flex:1;min-width:0;background:var(--surface);padding:26px 30px;}
+
+  /* ---------- 模块面板切换（:target）
+     规则：
+     - 默认（无锚点）显示工作台 #m-dashboard。
+     - 当 URL 锚点命中某个模块时，隐藏工作台、显示该模块。
+     全部用原生 CSS (:target / :has)，无需 JS。 */
+  .panel{display:none;}
+  #m-dashboard{display:block;}                                 /* 默认：工作台 */
+  #console:has(.panel:target:not(#m-dashboard)) #m-dashboard{display:none;}  /* 其它模块被选中 → 隐藏工作台 */
+  .panel:target{display:block;animation:fade .3s;}
+  @keyframes fade{from{opacity:.2;}to{opacity:1;}}
+
+  h2.panel-title{font-size:19px;margin-bottom:18px;border-bottom:3px solid var(--border-strong);padding-bottom:12px;letter-spacing:.01em;}
+  h2.panel-title small{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px;}
+
+  /* ---------- 通用组件（方正简洁） ---------- */
+  .card{background:var(--surface-2);border:1px solid var(--border);padding:18px 20px;border-left:4px solid var(--army);}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));}
+  .kicker{font-size:11.5px;letter-spacing:.1em;color:var(--muted);font-weight:800;text-transform:uppercase;}
+  .num{font-size:27px;font-weight:800;letter-spacing:-.01em;}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border:1px solid transparent;letter-spacing:.03em;}
+  .b-war{background:#254a75;color:#fff;}
+  .b-ok{background:var(--ok);color:#fff;}
+  .b-warn{background:#8a5a16;color:#fff;}
+  .b-critical{background:var(--danger);color:#fff;}
+  .b-void{background:#555;color:#fff;}
+  .b-rank{background:var(--army);color:#fff;}
+  .b-sec{background:#3b2f6b;color:#fff;}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;}
+  th{background:var(--surface-2);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:800;border-bottom:2px solid var(--border-strong);}
+  tr:hover td{background:var(--surface-2);}
+  .tag{font-size:11px;padding:1px 8px;background:var(--army-soft);color:var(--army-dark);border:1px solid rgba(34,53,26,.35);font-weight:700;}
+
+  /* 时间线（审批流） */
+  .timeline{list-style:none;position:relative;padding-left:4px;}
+  .timeline li{position:relative;padding:0 0 20px 28px;border-left:2px solid var(--border-strong);}
+  .timeline li:last-child{border-left:2px solid transparent;}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;background:var(--surface);border:3px solid var(--army);transform:rotate(45deg);}
+  .timeline li.done::before{background:var(--army);}
+  .timeline .t-who{font-weight:800;}
+  .timeline .t-when{font-size:11.5px;color:var(--muted);}
+  .timeline .t-reason{font-size:13px;color:var(--ink);margin-top:3px;}
+
+  details.acc{border:1px solid var(--border-strong);background:var(--surface);margin-bottom:10px;}
+  details.acc summary{cursor:pointer;padding:13px 16px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;background:var(--surface);border-left:4px solid var(--army);}
+  details.acc summary:hover{background:var(--army-soft);}
+  details.acc summary::after{content:"+";color:var(--army);font-weight:800;font-size:16px;}
+  details.acc[open] summary::after{content:"−";}
+  details.acc .acc-body{padding:8px 16px 16px;border-top:1px solid var(--border);background:var(--surface-2);font-size:13.5px;}
+
+  .notice{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface-2);padding:12px 16px;font-size:13.5px;color:var(--muted);}
+  .callout{border:1px solid rgba(34,53,26,.4);border-left:4px solid var(--army);background:var(--army-soft);padding:12px 16px;font-size:13.5px;font-weight:600;color:var(--army-dark);}
+  .muted{color:var(--muted);}
+  .small{font-size:12.5px;}
+  .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .spread{justify-content:space-between;}
+  .mv{margin-top:16px;}
+  .mb8{margin-bottom:8px;}
+
+  /* 指挥层补充样式 */
+  .g3-stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));display:grid;gap:14px;}
+  .small-num{font-size:17px;font-weight:800;}
+  .mtag-list{list-style:none;display:grid;gap:8px;}
+  .mtag-list li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink);}
+  .mt-null{margin-top:0;}
+
+  footer{padding:22px;margin-top:24px;color:var(--muted);font-size:12px;text-align:center;border-top:3px solid var(--border-strong);background:var(--surface);}
+
+  /* 顶栏内 muted 提亮，保证黑底可读 */
+  .topbar .muted{color:rgba(255,255,255,.78);}
+  abbr[title]{cursor:help;text-decoration:underline dotted;}
+
+  /* ---------- 响应式（移动场景预留） ---------- */
+  @media (max-width:820px){
+    .frame{flex-direction:column;}
+    .sidebar{flex:1 1 auto;width:100%;}
+    .topbar{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 登录封面 ============ -->
+<div class="app" id="login">
+  <div class="login-card">
+    <h1>B.M.F 政务OA<span class="muted small"> · 指挥辅助与机关办公</span></h1>
+    <p class="sub">后室军事力量 · 指挥辅助与国安民政中心</p>
+    <details class="acc">
+      <summary>系统说明</summary>
+      <div class="acc-body">
+        本系统为 <strong>B.M.F（后室军事力量）</strong>内部综合平台的静态界面原型，分两层：<b>指挥层</b>（态势总览 / 兵力态势 / 战备值班 / 要情登记 / 层级态势图）与<b>机关层</b>（公文审批、账号权限、组织人事/排班、物资补给、任务/勤务、公告通知）。
+        本原型为<b>演示用途</b>：界面与交互以纯 HTML/CSS 实现，不依赖 JavaScript，数据为静态样例，不作为真实数据存取通道。<br>
+        <span class="tag">密级</span> 绝密 <span class="tag">仅限授权</span>
+      </div>
+    </details>
+    <form action="#m-dashboard" method="get" noValidate>
+      <label for="lg-user">账号 / 呼号</label>
+      <input id="lg-user" name="user" type="text" placeholder="如 admin.lin" autocomplete="username">
+      <label for="lg-pass">口令</label>
+      <input id="lg-pass" name="pass" type="password" placeholder="输入登录口令" autocomplete="current-password">
+      <p class="login-hint">演示密钥：任意账号/口令即可进入（真实鉴权由 Node 后端接管）。</p>
+      <button class="btn btn-primary btn-block" type="submit">登录进入系统 →</button>
+    </form>
+    <p class="login-hint" style="border-top:1px solid var(--border);padding-top:12px;margin-top:14px;">真实登录鉴权将由后续 Node 后端接管（本期为界面演示，数据不传输）。</p>
+  </div>
+</div>
+
+<!-- ============ 主界面 ============ -->
+<div class="app" id="console">
+
+  <header class="topbar">
+    <div class="brand">B.M.F 政务OA<small>指挥辅助 · 机关办公自动化</small></div>
+    <div class="user">当前账号：<b>指挥员 · 林澈</b> <span class="tag">将军（中将）</span> <span class="tag">密级：绝密</span> <span class="muted small">分队：中央司令部</span></div>
+    <details class="quick">
+      <summary><span>快捷▾</span></summary>
+      <div class="quick-body">
+        <a class="btn btn-ghost small" href="#m-dashboard">工作台</a>
+        <a class="btn btn-ghost small" href="#m-approval">我的待办</a>
+        <a class="btn btn-ghost small" href="#m-announce">发公告</a>
+        <a class="btn btn-ghost small" href="#login">退出系统</a>
+      </div>
+    </details>
+  </header>
+
+  <div class="frame">
+    <!-- 侧边导航 -->
+    <aside class="sidebar">
+      <p class="grp">指挥层 · Command</p>
+      <nav>
+        <a href="#m-cop">🛰️ 态势总览 / COP</a>
+        <a href="#m-force">⚔️ 兵力态势</a>
+        <a href="#m-duty">🕐 战备值班</a>
+        <a href="#m-brief">📡 要情登记</a>
+        <a href="#m-map">🗺️ 层级态势图</a>
+      </nav>
+      <p class="grp">机关层 · Admin</p>
+      <nav>
+        <a href="#m-dashboard">▦ 工作台 / Dashboard</a>
+        <a href="#m-announce">📢 公告 / 通知</a>
+        <a href="#m-approval">📄 公文 / 审批</a>
+        <a href="#m-org">🪖 组织人事 / 排班</a>
+        <a href="#m-supply">📦 物资 / 补给</a>
+        <a href="#m-task">📋 任务 / 勤务派单</a>
+      </nav>
+      <p class="grp">系统</p>
+      <nav>
+        <a href="#m-admin">⚙️ 账号 / 权限 / 审计</a>
+      </nav>
+      <p class="grp" style="padding-bottom:12px;"></p>
+    </aside>
+
+    <!-- 内容区 -->
+    <main class="content">
+
+      <!-- ========== 态势总览 / COP ========== -->
+      <section class="panel" id="m-cop">
+        <h2 class="panel-title">态势总览<small>Common Operational Picture · 通用作战图</small></h2>
+        <div class="grid g4 mb8">
+          <div class="card"><span class="kicker">驻点/前哨</span><div class="num">23</div><span class="small muted">可控驻点</span></div>
+          <div class="card"><span class="kicker">在编兵力</span><div class="num">1,248</div><span class="small muted">登记在册</span></div>
+          <div class="card"><span class="kicker">在岗/可调用</span><div class="num">386</div><span class="small muted">占 31%</span></div>
+          <div class="card"><span class="kicker">威胁等级</span><div class="num"><span class="badge b-warn">Ⅲ</span></div><span class="small muted">黄色·加强戒备</span></div>
+        </div>
+
+        <h3 class="kicker mv">🚨 现行要情（最近24h）</h3>
+        <table class="mv">
+          <thead><tr><th>登记时间</th><th>要情/性质</th><th>位置</th><th>影响</th><th>响应等级</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>06-01 20:45</td><td>〈旧供水层〉西北区实体活动激增</td><td>层级9·旧供水层</td><td>补给线受扰</td><td><span class="badge b-warn">Ⅲ</span></td><td><span class="badge b-war">处置中</span></td></tr>
+            <tr><td>06-01 14:10</td><td>〈丰收层〉护送编组遭遇袭击</td><td>丰收层</td><td>1 伤员，已撤离</td><td><span class="badge b-warn">Ⅲ</span></td><td><span class="badge b-ok">已处置</span></td></tr>
+            <tr><td>06-01 08:00</td><td>〈层级4〉避难所补给缺口上报</td><td>层级4</td><td>杏仁水缺口</td><td><span class="badge b-void">Ⅳ</span></td><td><span class="badge b-war">处置中</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid g2 mv">
+          <div class="card">
+            <span class="kicker">⚠️ 补给线状态</span>
+            <ul class="mtag-list mv">
+              <li><span class="tag">层级1→7</span> 畅通</li>
+              <li><span class="tag">层级1→9</span> <span class="badge b-warn">受扰</span></li>
+              <li><span class="tag">丰收层→中央</span> <span class="badge b-critical">断供</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="kicker">📊 今日勤务量</span>
+            <p class="small muted mt-null">巡逻 8 ｜ 护送 3 ｜ 供给跑 5 ｜ 侦察 2 ｜ 训练 1</p>
+          </div>
+        </div>
+        <div class="callout mv">本面板为「指挥层 · 通用态势」入口：聚合兵力、要情、补给线、威胁等级，供指挥员一屏看全局。具体下钻见各子面板。</div>
+      </section>
+
+      <!-- ========== 兵力态势 ========== -->
+      <section class="panel" id="m-force">
+        <h2 class="panel-title">兵力态势<small>Force Posture</small></h2>
+        <table class="mv">
+          <thead><tr><th>单位</th><th>在编</th><th>在岗</th><th>任务中</th><th>警戒</th><th>休整/训练</th><th>到位率</th><th>战备等级</th></tr></thead>
+          <tbody>
+            <tr><td>第1作战大队</td><td>312</td><td>96</td><td>48</td><td>32</td><td>136</td><td>80%</td><td><span class="badge b-ok">Ⅰ</span></td></tr>
+            <tr><td>第2作战大队</td><td>289</td><td>84</td><td>52</td><td>40</td><td>113</td><td>72%</td><td><span class="badge b-warn">Ⅱ</span></td></tr>
+            <tr><td>后勤保障</td><td>355</td><td>118</td><td>30</td><td>22</td><td>185</td><td>75%</td><td><span class="badge b-ok">Ⅰ</span></td></tr>
+            <tr><td>侦需部/情报处</td><td>142</td><td>56</td><td>28</td><td>18</td><td>40</td><td>79%</td><td><span class="badge b-void">保密</span></td></tr>
+          </tbody>
+        </table>
+        <div class="notice mv">兵力可用性与勤务派单联动：指挥员可在此查看「可调用兵力」并直接发起派单（后端接入后实时）。</div>
+        <div class="flex mv">
+          <a class="btn btn-primary" href="#m-task">发起派单（联动）</a>
+          <a class="btn btn-ghost" href="#m-org">查看编制</a>
+        </div>
+      </section>
+
+      <!-- ========== 战备值班 ========== -->
+      <section class="panel" id="m-duty">
+        <h2 class="panel-title">战备值班<small>Duty Watch</small></h2>
+        <div class="grid g3-stats mb8">
+          <div class="card"><span class="kicker">当前值班员</span><div class="num small-num">林澈</div><span class="small muted">指挥长·中央司令部</span></div>
+          <div class="card"><span class="kicker">班次</span><div class="num small-num">午·午夜</div><span class="small muted">06-01 08:00 – 06-02 08:00</span></div>
+          <div class="card"><span class="kicker">值班热线</span><div class="num small-num">141.7</div><span class="small muted">MHz · 全层级</span></div>
+        </div>
+
+        <h3 class="kicker mv">🕐 值班交接要点</h3>
+        <details class="acc" open>
+          <summary>本班待办（接班）</summary>
+          <div class="acc-body">〈层级9〉补给线护送编组 03:00 出勤，需提前确认兵员/物资就位；〈丰收层〉样本押运待签发。</div>
+        </details>
+        <details class="acc">
+          <summary>交班记录（前班）</summary>
+          <div class="acc-body">上勤时段已处理要情 4 起，其中 2 起已闭环；遗留〈层级4〉避难所补给缺口在办。交接人：陈致远。</div>
+        </details>
+
+        <h3 class="kicker mv">📒 值班日志（节选）</h3>
+        <table class="mv">
+          <thead><tr><th>时间</th><th>记录人</th><th>事项</th><th>类型</th></tr></thead>
+          <tbody>
+            <tr><td>06-01 21:10</td><td>林澈</td><td>收到〈旧供水层〉要情，已上报并协调侦察组</td><td>要情</td></tr>
+            <tr><td>06-01 18:30</td><td>林澈</td><td>巡查各分队在岗情况，全部在位</td><td>巡查</td></tr>
+            <tr><td>06-01 09:00</td><td>陈致远</td><td>交班：遗留补给缺口办理中</td><td>交班</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========== 要情登记 ========== -->
+      <section class="panel" id="m-brief">
+        <h2 class="panel-title">要情登记<small>Intelligence / Situation Briefing</small></h2>
+        <div class="flex spread">
+          <a class="btn btn-primary" href="#m-brief-new">＋ 登记新要情</a>
+          <span class="flex"><span class="tag">待处置：3</span><span class="tag">今日已处置：2</span></span>
+        </div>
+        <table class="mv">
+          <thead><tr><th>编号</th><th>要情</th><th>性质</th><th>位置</th><th>影响</th><th>等级</th><th>上报人</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>BRF-041</td><td>〈旧供水层〉实体活动激增</td><td>实体威胁</td><td>层级9</td><td>补给线受扰</td><td><span class="badge b-warn">Ⅲ</span></td><td>李云舟</td><td><span class="badge b-war">处置中</span></td></tr>
+            <tr><td>BRF-039</td><td>〈丰收层〉护卫遇袭</td><td>敌对活动</td><td>丰收层</td><td>1 伤员</td><td><span class="badge b-warn">Ⅲ</span></td><td>韩霜</td><td><span class="badge b-ok">已处置</span></td></tr>
+            <tr><td>BRF-037</td><td>〈层级4〉避难所补给缺口</td><td>后勤</td><td>层级4</td><td>杏仁水缺口</td><td><span class="badge b-void">Ⅳ</span></td><td>钱进</td><td><span class="badge b-war">处置中</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout mv">要情登记遵循「时间-地点-性质-影响-上报-处置」五要素；每条进入处置闭环并留痕。高等级要情自动置顶并同步值班员。</div>
+      </section>
+
+      <!-- 新增要情 -->
+      <section class="panel" id="m-brief-new">
+        <h2 class="panel-title">登记新要情<small><a href="#m-brief">返回要情列表</a></small></h2>
+        <div class="card">
+          <label class="kicker">要情性质 / 等级</label>
+          <div class="flex mv"><a class="btn btn-ghost small">实体威胁</a><a class="btn btn-ghost small">敌对活动</a><a class="btn btn-ghost small">后勤</a><a class="btn btn-ghost small">人员</a><a class="btn btn-ghost small">环境</a></div>
+          <label class="kicker mv">要情内容</label>
+          <textarea rows="4" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:0;" placeholder="时间 / 地点 / 性质 / 影响 / 建议处置…"></textarea>
+          <label class="kicker mv">响应等级</label>
+          <div class="flex mv"><a class="btn btn-ghost small">Ⅰ 常态</a><a class="btn btn-ghost small">Ⅱ 戒备</a><a class="btn btn-ghost small">Ⅲ 加强戒备</a><a class="btn btn-ghost small">Ⅳ 紧急</a></div>
+          <div class="flex mv"><a class="btn btn-primary" href="#m-brief">提交登记（演示）</a><a class="btn btn-ghost" href="#m-brief">返回</a></div>
+        </div>
+      </section>
+
+      <!-- ========== 层级态势图 ========== -->
+      <section class="panel" id="m-map">
+        <h2 class="panel-title">层级态势图<small>Level Situation Map（COP 后室映射）</small></h2>
+        <div class="callout">将通用作战图（COP）映射到后室的「层级 + 分区」空间：标绘我方驻点、危险区、实体密度、补给线与巡逻路线。原型以结构化层级示意呈现，后续可接内联 SVG/地图组件。</div>
+
+        <h3 class="kicker mv">🪧 层级驻点与补给线状态</h3>
+        <table class="mv">
+          <thead><tr><th>层级 / 分区</th><th>我方驻点</th><th>实体密度</th><th>危险区</th><th>补给线</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>层级0 · 大厅</td><td>中转站</td><td>中</td><td>—</td><td>—</td><td><span class="badge b-ok">稳定</span></td></tr>
+            <tr><td>层级1 · 宜居区</td><td>中央司令部</td><td>低</td><td>—</td><td>↔层级0/2/9</td><td><span class="badge b-ok">畅通</span></td></tr>
+            <tr><td>层级2 · 管道</td><td>第6中队</td><td>中</td><td>东区</td><td>↔层级1</td><td><span class="badge b-ok">畅通</span></td></tr>
+            <tr><td>层级4 · <span>避难所</span></td><td>补给站</td><td>中</td><td>南侧</td><td>↔层级1</td><td><span class="badge b-warn">缺口</span></td></tr>
+            <tr><td>层级9 · 旧供水层</td><td>第2大队</td><td><span class="badge b-warn">高</span></td><td>西北区</td><td>↔层级1</td><td><span class="badge b-warn">受扰</span></td></tr>
+            <tr><td>丰收层</td><td>特勤组</td><td>中</td><td>—</td><td>↔中央</td><td><span class="badge b-critical">断供</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid g4 mv">
+          <div class="card"><span class="kicker">可控层级</span><div class="num">9+</div></div>
+          <div class="card"><span class="kicker">驻点/前哨</span><div class="num">23</div></div>
+          <div class="card"><span class="kicker">活跃补给线</span><div class="num">6</div></div>
+          <div class="card"><span class="kicker">告警分区</span><div class="num">2</div></div>
+        </div>
+      </section>
+
+      <!-- ========== 工作台 ========== -->
+      <section class="panel" id="m-dashboard">
+        <h2 class="panel-title">工作台<small>Dashboard · 综合一览</small></h2>
+        <div class="grid g4 mb8">
+          <div class="card"><span class="kicker">待办审批</span><div class="num">3</div><span class="small muted">份公文待签</span></div>
+          <div class="card"><span class="kicker">我的任务</span><div class="num">5</div><span class="small muted">队内勤务进行中</span></div>
+          <div class="card"><span class="kicker">最新公告</span><div class="num">2</div><span class="small muted">密级：机密</span></div>
+          <div class="card"><span class="kicker">库存预警</span><div class="num">4</div><span class="small muted">项物资低于阈值</span></div>
+        </div>
+
+        <h3 class="kicker mv">📌 待办事项</h3>
+        <table class="mv">
+          <thead><tr><th>类型</th><th>标题</th><th>发起</th><th>密级</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>公文</td><td>关于〈第7前哨站〉补给调整的请示</td><td>第7前哨站</td><td><span class="tag">内部</span></td><td>待审批</td><td><a href="#m-approval" class="btn btn-ghost small">审阅</a></td></tr>
+            <tr><td>公文</td><td>远征〈深渊一区〉行动预案报批</td><td>侦察部</td><td><span class="tag">机密</span></td><td>待审批</td><td><a href="#m-approval" class="btn btn-ghost small">审阅</a></td></tr>
+            <tr><td>任务</td><td>第3中队新兵入营安全课排程</td><td>训练处</td><td><span class="tag">内部</span></td><td>待验收</td><td><a href="#m-task" class="btn btn-ghost small">验收</a></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">📚 快捷入口</h3>
+        <div class="flex mv">
+          <a class="btn btn-primary" href="#m-approval">新建公文</a>
+          <a class="btn btn-ghost" href="#m-supply">物资入库</a>
+          <a class="btn btn-ghost" href="#m-task">新建派单</a>
+          <a class="btn btn-ghost" href="#m-org">排班管理</a>
+          <a class="btn btn-ghost" href="#m-announce">发布公告</a>
+        </div>
+      </section>
+
+      <!-- ========== 公告 / 通知 ========== -->
+      <section class="panel" id="m-announce">
+        <h2 class="panel-title">公告 / 通知<small>Announcements</small></h2>
+        <div class="flex spread">
+          <a class="btn btn-primary" href="#m-announce-new">＋ 发布公告</a>
+          <span class="tag">仅授权可发布</span>
+        </div>
+        <table class="mv">
+          <thead><tr><th>标题</th><th>类型</th><th>密级</th><th>发布范围</th><th>发布时间</th><th>发布人</th></tr></thead>
+          <tbody>
+            <tr><td>关于〈层级9·宜居区〉避难所统一配给的命令</td><td>命令</td><td><span class="tag">内部</span></td><td>全员</td><td>2025-06-01 09:12</td><td>中央司令部</td></tr>
+            <tr><td>第2季度军事教育与训练计划</td><td>通知</td><td><span class="tag">内部</span></td><td>军官及以上</td><td>2025-05-28 16:40</td><td>训练处</td></tr>
+            <tr><td>关于〈旧供水层〉实体活动增多的安全预警</td><td>预警</td><td><span class="tag">机密</span></td><td>分队主官</td><td>2025-05-25 22:03</td><td>侦察部</td></tr>
+            <tr><td>物资配给暂停安排（跨层级调拨期间）</td><td>通知</td><td><span class="tag">公开</span></td><td>平民</td><td>2025-05-20 10:00</td><td>后勤部</td></tr>
+          </tbody>
+        </table>
+        <div class="notice mv">公告发布后可按密级定向送达目标单位；高密级公告对无权限者不可见、不可检索。发布人与发布时间留痕。</div>
+      </section>
+
+      <!-- 新建公告演示 -->
+      <section class="panel" id="m-announce-new">
+        <h2 class="panel-title">发布公告<small>← <a href="#m-announce">返回公告列表</a></small></h2>
+        <div class="card">
+          <label class="kicker">标题</label><input type="text" class="inp-big" placeholder="请输入公告标题" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:0;margin:8px 0;">
+          <label class="kicker">类型</label>
+          <div class="flex mv"><a class="btn btn-ghost small">命令</a><a class="btn btn-ghost small">通知</a><a class="btn btn-ghost small">预警</a><a class="btn btn-ghost small">周报</a></div>
+          <label class="kicker">密级 / 发布范围</label>
+          <p class="small muted">请在发布页面选择密级（公开/内部/机密/绝密）与目标单位。本原型为静态演示，字段以文本示意。</p>
+          <div class="flex mv"><a class="btn btn-primary" href="#m-announce">提交发布（演示）</a><a class="btn btn-ghost" href="#m-announce">存为草稿</a></div>
+        </div>
+      </section>
+
+      <!-- ========== 公文 / 审批 ========== -->
+      <section class="panel" id="m-approval">
+        <h2 class="panel-title">公文 / 审批<small>Approvals &amp; Workflow</small></h2>
+        <div class="flex spread">
+          <a class="btn btn-primary" href="#m-approval-new">＋ 新建公文</a>
+          <span class="flex"><span class="tag">我的待办：3</span><span class="tag">草稿：1</span><span class="tag">已归档：12</span></span>
+        </div>
+
+        <h3 class="kicker mv">⏳ 待我审批</h3>
+        <table class="mv">
+          <thead><tr><th>编号</th><th>标题</th><th>类型</th><th>发起人</th><th>密级</th><th>当前节点</th><th>时间</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>BMF-2025-0417</td><td>关于〈第7前哨站〉补给调整的请示</td><td>请示</td><td>陈致远</td><td><span class="tag">内部</span></td><td>司令审批</td><td>06-01</td><td><a href="#m-approval-v1">审阅</a></td></tr>
+            <tr><td>BMF-2025-0419</td><td>远征〈深渊一区〉行动预案报批</td><td>报批</td><td>李云舟</td><td><span class="tag">机密</span></td><td>战略参谋</td><td>05-30</td><td><a href="#m-approval-v1">审阅</a></td></tr>
+            <tr><td>BMF-2025-0421</td><td>〈供水层〉护送编组补充请示</td><td>请示</td><td>后勤部</td><td><span class="tag">内部</span></td><td>司令审批</td><td>05-29</td><td><a href="#m-approval-v1">审阅</a></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">🗂️ 我的已办 / 已发起</h3>
+        <table class="mv">
+          <thead><tr><th>编号</th><th>标题</th><th>类型</th><th>状态</th><th>结果</th></tr></thead>
+          <tbody>
+            <tr><td>BMF-2025-0390</td><td>〈层级4〉驻点物资定额上调建议</td><td>建议</td><td>已办</td><td><span class="badge b-ok">通过</span></td></tr>
+            <tr><td>BMF-2025-0377</td><td>第2季度轮岗排班方案</td><td>方案</td><td>已办</td><td><span class="badge b-warn">退回</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout mv">审批链默认按职位逐级（经办 → 所在单位主官 → 主管部门 → 司令），每一节点意见留痕。终审可电子签发。</div>
+      </section>
+
+      <!-- 公文详情 + 审批时间线 -->
+      <section class="panel" id="m-approval-v1">
+        <h2 class="panel-title">公文详情<small>BMF-2025-0417 · <a href="#m-approval">返回列表</a></small></h2>
+        <div class="card">
+          <p><span class="kicker">标题</span><br><strong>关于〈第7前哨站〉补给调整的请示</strong></p>
+          <p class="small muted mv">类型：请示 ｜ 发起：陈致远（第7前哨站）｜ 密级：<span class="tag">内部</span> ｜ 建立：2025-06-01 08:30</p>
+          <p class="small mv">正文：鉴于〈第7前哨站〉周边杏仁水补给线受实体活动影响，拟申请将月度杏仁水配给上调 20%，并临时增配应急医疗包 12 套，以保障驻点人员与途经流浪者的基本需求。妥否，请批示。</p>
+        </div>
+
+        <h3 class="kicker mv">🕐 审批流转</h3>
+        <ul class="timeline mv">
+          <li class="done"><div class="t-who">陈致远 · 提交</div><div class="t-when">06-01 08:30</div><div class="t-reason">提交至单位主官</div></li>
+          <li class="done"><div class="t-who">单位主官 · 王胜</div><div class="t-when">06-01 09:05</div><div class="t-reason">同意，转后勤主管部门</div></li>
+          <li class="done"><div class="t-who">后勤部 · 审批</div><div class="t-when">06-01 11:02</div><div class="t-reason">可配给，建议按季度总量核定</div></li>
+          <li class="done"><div class="t-who">指挥员 · 林澈（当前）</div><div class="t-when">等待批示</div><div class="t-reason">请审批并签发</div></li>
+        </ul>
+        <div class="flex">
+          <a class="btn btn-primary" href="#login">同意并签发</a>
+          <a class="btn btn-ghost" href="#login">退回修改</a>
+          <a class="btn btn-ghost" href="#login">转呈上级</a>
+        </div>
+        <p class="notice mv">演示说明：审批为静态时间线示意；真实流转与留痕由 Node 后端流程引擎承担。</p>
+      </section>
+
+      <!-- 新建公文 -->
+      <section class="panel" id="m-approval-new">
+        <h2 class="panel-title">新建公文<small><a href="#m-approval">返回公文列表</a></small></h2>
+        <div class="card">
+          <label class="kicker">公文类型</label>
+          <div class="flex mv"><a class="btn btn-ghost small">请示</a><a class="btn btn-ghost small">报告</a><a class="btn btn-ghost small">命令</a><a class="btn btn-ghost small">通知</a><a class="btn btn-ghost small">方案</a></div>
+          <label class="kicker mv">标题</label>
+          <input type="text" class="inp-big" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:0;" placeholder="公文标题">
+          <label class="kicker mv">密级</label>
+          <div class="flex mv"><a class="btn btn-ghost small">公开</a><a class="btn btn-ghost small">内部</a><a class="btn btn-ghost small">机密</a><a class="btn btn-ghost small">绝密</a></div>
+          <label class="kicker mv">正文</label>
+          <textarea rows="5" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:0;" placeholder="公文正文（可附附件）…"></textarea>
+          <div class="flex mv"><a class="btn btn-primary" href="#m-approval">提交审批（演示）</a><a class="btn btn-ghost" href="#m-approval">存草稿</a></div>
+        </div>
+      </section>
+
+      <!-- ========== 组织人事 / 排班 ========== -->
+      <section class="panel" id="m-org">
+        <h2 class="panel-title">组织人事 / 排班<small>Organization &amp; Duty Roster</small></h2>
+        <div class="grid g2 mb8">
+          <div class="card"><span class="kicker">编制总人数</span><div class="num">1,248</div><span class="small muted">登记在册人员</span></div>
+          <div class="card"><span class="kicker">今日在岗</span><div class="num">386</div><span class="small muted">出勤率 83%</span></div>
+        </div>
+
+        <h3 class="kicker mv">🗂️ 组织架构</h3>
+        <details class="acc" open>
+          <summary>中央司令部（指挥层）</summary>
+          <div class="acc-body">司令 1 ｜ 副司令 2 ｜ 参谋处 / 军务处 / 后勤处 / 训练处 / 侦察部</div>
+        </details>
+        <details class="acc">
+          <summary>第 1 作战大队（下辖第 1–3 中队）</summary>
+          <div class="acc-body">在编 312 人 ｜ 主官：李卫东（上校）｜ 驻地：层级 1 · 宜居区</div>
+        </details>
+        <details class="acc">
+          <summary>第 2 作战大队（下辖第 4–6 中队）</summary>
+          <div class="acc-body">在编 289 人 ｜ 主官：赵明山（上校）｜ 驻地：层级 9 · 旧供水层</div>
+        </details>
+        <details class="acc">
+          <summary>后勤保障部门（补给 / 仓库 / 医务）</summary>
+          <div class="acc-body">在编 355 人 ｜ 主管：钱进（大校）｜ 覆盖各驻点仓库</div>
+        </details>
+        <details class="acc">
+          <summary>侦察部 / 情报处（密级：机密）</summary>
+          <div class="acc-body">在编 142 人 ｜ 主官：韩霜（上校）｜ 特殊密级访问</div>
+        </details>
+
+        <h3 class="kicker mv">👤 人员花名册（节选）</h3>
+        <table class="mv">
+          <thead><tr><th>姓名</th><th>军衔</th><th>单位</th><th>状态</th><th>安全等级</th></tr></thead>
+          <tbody>
+            <tr><td>林澈</td><td>中将</td><td>中央司令部</td><td><span class="badge b-ok">在岗</span></td><td><span class="tag">SSS</span></td></tr>
+            <tr><td>陈致远</td><td>少校</td><td>第7前哨站</td><td><span class="badge b-ok">在岗</span></td><td><span class="tag">S</span></td></tr>
+            <tr><td>李云舟</td><td>中校</td><td>侦察部</td><td><span class="badge b-war">任务中</span></td><td><span class="tag">SS</span></td></tr>
+            <tr><td>王胜</td><td>上尉</td><td>第3中队</td><td><span class="badge b-ok">在岗</span></td><td><span class="tag">A</span></td></tr>
+            <tr><td>钱进</td><td>大校</td><td>后勤保障</td><td><span class="badge b-ok">在岗</span></td><td><span class="tag">SS</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">📅 本周排班（第1作战大队 · 摘要）</h3>
+        <table class="mv">
+          <thead><tr><th>日期</th><th>巡逻</th><th>站岗</th><th>补给护送</th><th>训练/休整</th></tr></thead>
+          <tbody>
+            <tr><td>周一</td><td>8 人</td><td>28 人</td><td>—</td><td>训练日</td></tr>
+            <tr><td>周二</td><td>—</td><td>28 人</td><td>2 组</td><td>休整</td></tr>
+            <tr><td>周三</td><td>8 人</td><td>28 人</td><td>—</td><td>突击演练</td></tr>
+            <tr><td>周四</td><td>—</td><td>28 人</td><td>3 组</td><td>勤务培训</td></tr>
+            <tr><td>周五</td><td>12 人</td><td>28 人</td><td>—</td><td>休整</td></tr>
+          </tbody>
+        </table>
+        <div class="notice mv">排班结果供勤务派单调度联动；换班/休假经单位主官审批后在排班里留痕。</div>
+      </section>
+
+      <!-- ========== 物资 / 补给 ========== -->
+      <section class="panel" id="m-supply">
+        <h2 class="panel-title">物资 / 补给<small>Supplies &amp; Inventory</small></h2>
+        <div class="flex spread">
+          <a class="btn btn-primary" href="#login">＋ 新建出入库单</a>
+          <span class="flex"><span class="tag">库存预警：4</span><span class="tag">今日配给：26 单</span></span>
+        </div>
+
+        <h3 class="kicker mv">⚠️ 低库存预警</h3>
+        <table class="mv">
+          <thead><tr><th>品名</th><th>位置</th><th>存量</th><th>阈值</th><th>建议</th></tr></thead>
+          <tbody>
+            <tr><td>杏仁水（标准罐）</td><td>层级1 · 中央仓</td><td>320</td><td>500</td><td><span class="badge b-critical">紧急补货</span></td></tr>
+            <tr><td>应急医疗包</td><td>层级9 · 旧供水层仓</td><td>14</td><td>40</td><td><span class="badge b-warn">需调拨</span></td></tr>
+            <tr><td>防护服（轻型）</td><td>层级2 · 管道仓</td><td>9</td><td>30</td><td><span class="badge b-warn">需调拨</span></td></tr>
+            <tr><td>口粮（压缩型）</td><td>金字塔 · 中转仓</td><td>18</td><td>60</td><td><span class="badge b-warn">需调拨</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">📦 物资台账（摘要）</h3>
+        <table class="mv">
+          <thead><tr><th>物料编码</th><th>品名</th><th>分类</th><th>总存量</th><th>安全库存</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>MAT-001</td><td>杏仁水（标准罐）</td><td>生存</td><td>1,120</td><td>500</td><td><span class="badge b-ok">正常</span></td></tr>
+            <tr><td>MAT-002</td><td>口粮（压缩型）</td><td>生存</td><td>860</td><td>400</td><td><span class="badge b-ok">正常</span></td></tr>
+            <tr><td>MAT-010</td><td>应急医疗包</td><td>医疗</td><td>120</td><td>60</td><td><span class="badge b-ok">正常</span></td></tr>
+            <tr><td>MAT-018</td><td>防护服（轻型）</td><td>防护</td><td>55</td><td>30</td><td><span class="badge b-ok">正常</span></td></tr>
+            <tr><td>MAT-021</td><td>反推力榴弹（标准）</td><td>军械</td><td>48</td><td>20</td><td><span class="badge b-war">机密</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">🕐 最近出入库流水</h3>
+        <table class="mv">
+          <thead><tr><th>单据号</th><th>方向</th><th>品名</th><th>数量</th><th>来源→去向</th><th>经办/审批</th><th>时间</th></tr></thead>
+          <tbody>
+            <tr><td>IO-3062</td><td><span class="badge b-ok">出库</span></td><td>杏仁水</td><td>80</td><td>中央仓 → 第7前哨站</td><td>钱进 / 审批通过</td><td>06-01</td></tr>
+            <tr><td>IO-3061</td><td><span class="badge b-war">调拨</span></td><td>医疗包</td><td>10</td><td>层级1仓 → 层级9仓</td><td>钱进 / 审批中</td><td>06-01</td></tr>
+            <tr><td>IO-3058</td><td><span class="badge b-ok">入库</span></td><td>口粮</td><td>200</td><td>〈丰收层〉 → 中央仓</td><td>周诚 / 已入库</td><td>05-31</td></tr>
+          </tbody>
+        </table>
+        <div class="notice mv">所有出入库均留痕（单据号、经办、审批人、来源去向、时间），可全链路追溯。</div>
+      </section>
+
+      <!-- ========== 任务 / 勤务派单 ========== -->
+      <section class="panel" id="m-task">
+        <h2 class="panel-title">任务 / 勤务派单<small>Missions &amp; Duty Orders</small></h2>
+        <div class="flex spread">
+          <a class="btn btn-primary" href="#m-task-new">＋ 新建派单</a>
+          <span class="flex"><span class="tag">进行中：5</span><span class="tag">待派发：3</span><span class="tag">待验收：2</span></span>
+        </div>
+
+        <table class="mv">
+          <thead><tr><th>编号</th><th>任务</th><th>类型</th><th>执行队</th><th>时限</th><th>状态</th><th>密级</th></tr></thead>
+          <tbody>
+            <tr><td>MSN-1184</td><td>〈层级9〉供水层巡逻</td><td>巡逻</td><td>第5中队</td><td>今日</td><td><span class="badge b-war">进行中</span></td><td>内部</td></tr>
+            <tr><td>MSN-1182</td><td>〈丰收层〉补给护送</td><td>护送</td><td>第3中队</td><td>明日</td><td><span class="badge b-void">待派发</span></td><td>内部</td></tr>
+            <tr><td>MSN-1180</td><td>〈旧供水层〉实体侦察</td><td>侦察</td><td>侦察部</td><td>本周</td><td><span class="badge b-war">进行中</span></td><td>机密</td></tr>
+            <tr><td>MSN-1176</td><td>新兵入营安全课</td><td>训练</td><td>训练处</td><td>周末</td><td><span class="badge b-warn">待验收</span></td><td>内部</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">📋 派单详情样例 · MSN-1180（机密）</h3>
+        <div class="card">
+          <p><strong>〈旧供水层〉实体活动侦察</strong> <span class="tag">机密</span></p>
+          <p class="small muted">执行队：侦察部 · 韩霜小组 ｜ 时限：本周 ｜ 派发人：参谋处</p>
+          <p class="small">任务要求：查明〈旧供水层〉西北区近期实体活动规律，形成路线安全评估报告；如遇威胁，可呼叫就近护卫编组支援。任务关联〈深渊一区〉行动预案（BMF-2025-0419）。</p>
+        </div>
+        <div class="notice mv">派单可引用可用人员（联动排班）、关联物资领用与公文命令；执行人上报进度并在完成后上传报告，指挥官验收归档。</div>
+      </section>
+
+      <!-- 新建派单 -->
+      <section class="panel" id="m-task-new">
+        <h2 class="panel-title">新建派单<small><a href="#m-task">返回任务列表</a></small></h2>
+        <div class="card">
+          <label class="kicker">任务类型</label>
+          <div class="flex mv"><a class="btn btn-ghost small">巡逻</a><a class="btn btn-ghost small">护卫/护送</a><a class="btn btn-ghost small">远征</a><a class="btn btn-ghost small">供给跑</a><a class="btn btn-ghost small">侦察</a><a class="btn btn-ghost small">训练</a></div>
+          <label class="kicker mv">任务标题</label>
+          <input type="text" style="width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:0;" placeholder="任务标题">
+          <label class="kicker mv">地点 / 时限 / 密级</label>
+          <p class="small muted">选填地点层级、执行时限文档、密级与关联物资/公文（静态示例，正式版联动后端数据）。</p>
+          <div class="flex mv"><a class="btn btn-primary" href="#m-task">发布派单（演示）</a><a class="btn btn-ghost" href="#m-task">返回</a></div>
+        </div>
+      </section>
+
+      <!-- ========== 系统管理 ========== -->
+      <section class="panel" id="m-admin">
+        <h2 class="panel-title">账号 / 权限 / 审计<small>Admin · SysMgt</small></h2>
+        <div class="callout">仅系统管理员（ADMIN）可访问本模块。操作全部写入不可删改的审计日志。</div>
+
+        <h3 class="kicker mv">👥 账号管理</h3>
+        <table class="mv">
+          <thead><tr><th>账号</th><th>绑定人员</th><th>角色</th><th>状态</th><th>最近登录</th></tr></thead>
+          <tbody>
+            <tr><td>admin.lin</td><td>林澈</td><td>ADMIN / COMMANDER</td><td><span class="badge b-ok">启用</span></td><td>06-01 09:00</td></tr>
+            <tr><td>mj.chen</td><td>陈致远</td><td>OFFICER</td><td><span class="badge b-ok">启用</span></td><td>05-31 20:15</td></tr>
+            <tr><td>op.wang</td><td>王胜</td><td>SOLDIER</td><td><span class="badge b-ok">启用</span></td><td>06-01 07:30</td></tr>
+            <tr><td>civ.zhang</td><td>（无绑定）</td><td>CITIZEN</td><td><span class="badge b-warn">冻结</span></td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">🔑 角色与权限点（节选）</h3>
+        <table class="mv">
+          <thead><tr><th>角色</th><th>权限点示例</th></tr></thead>
+          <tbody>
+            <tr><td>COMMANDER</td><td>approval:sign · doc:secrecy · task:accept</td></tr>
+            <tr><td>OFFICER</td><td>approval:review · supply:inout · shift:manage</td></tr>
+            <tr><td>SOLDIER</td><td>task:take · supply:apply · report:submit</td></tr>
+            <tr><td>CITIZEN</td><td>civilian:request</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="kicker mv">📜 审计日志（最近操作）</h3>
+        <table class="mv">
+          <thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th></tr></thead>
+          <tbody>
+            <tr><td>06-01 09:02</td><td>admin.lin</td><td>登录</td><td>会话</td></tr>
+            <tr><td>06-01 08:30</td><td>mj.chen</td><td>新建公文</td><td>BMF-2025-0417</td></tr>
+            <tr><td>05-31 20:15</td><td>mj.chen</td><td>审批通过</td><td>IO-3062 出库</td></tr>
+            <tr><td>05-31 16:40</td><td>训练处</td><td>发布公告</td><td>Q2 训练计划</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    B.M.F 政务OA · 指挥辅助 + 机关办公自动化 · 静态原型（纯 HTML/CSS，零 JS）<br>
+    本页为虚构组织设定演示，仅为界面原型，不含真实数据存取通道。数据与鉴权由后续 Node 后端承担。
+  </footer>
+</div>
+
+</body>
+</html>

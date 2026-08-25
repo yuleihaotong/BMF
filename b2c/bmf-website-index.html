@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="B.M.F — Backrooms Military Force civilian services. Life support, defense supply, training, and protection for wanderers across the Backrooms. Fair terms, fast response.">
+<title>B.M.F — Backrooms Military Force · Civilian Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-2: #f7f7f7;
+    --surface: #ffffff;
+    --surface-2: #fafafa;
+    --border: rgba(0, 0, 0, 0.09);
+    --border-strong: rgba(0, 0, 0, 0.22);
+    --text: #0d0d0d;
+    --text-muted: #4a4a4a;
+    --text-dim: #666666;
+    --ink: #111111;
+    --ink-strong: #000000;
+    --ink-soft: rgba(0, 0, 0, 0.06);
+    --font-head: "Manrope", "Segoe UI", sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
+    --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.07);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --maxw: 1140px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body); background: var(--bg); color: var(--text);
+    line-height: 1.8; font-size: 16.5px; -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; }
+  a { color: inherit; }
+  .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+  /* ---------- Header ---------- */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 520ms var(--ease);
+  }
+  .header.scrolled { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 82px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand-mark {
+    width: 38px; height: 38px; flex: none; border-radius: 9px;
+    background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center;
+    transition: transform 600ms var(--ease), border-radius 600ms var(--ease);
+  }
+  .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.06); border-radius: 14px; }
+  .brand-mark svg { width: 21px; height: 21px; }
+  .brand-name { font-family: var(--font-head); font-weight: 800; font-size: 19px; letter-spacing: 0.02em; line-height: 1.05; }
+  .brand-name .sub { display: block; font-family: var(--font-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 2px; }
+  .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+  .nav-links > li > a {
+    position: relative; text-decoration: none; color: var(--text-muted); font-size: 15px; font-weight: 500;
+    transition: color 360ms ease; padding: 4px 0;
+  }
+  .nav-links > li > a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--ink);
+    transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--ease);
+  }
+  .nav-links > li > a:hover { color: var(--text); }
+  .nav-links > li > a:hover::after, .nav-links > li > a.active::after { transform: scaleX(1); }
+  .nav-links > li > a.active { color: var(--text); }
+  .nav-cta { display: none; }
+  @media (min-width: 880px) { .nav-cta { display: inline-flex; } .nav-links .nav-cta-mobile { display: none; } }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-body); font-weight: 600; font-size: 15.5px;
+    padding: 11px 20px; border-radius: var(--radius-sm); cursor: pointer; text-decoration: none;
+    border: 1px solid transparent; transition: background 400ms var(--ease), color 400ms var(--ease),
+      border-color 400ms var(--ease), box-shadow 400ms var(--ease), transform 400ms var(--ease);
+    will-change: transform;
+  }
+  .btn-primary { background: var(--ink); color: #ffffff; }
+  .btn-primary:hover { background: #2a2a2a; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.20); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); background: var(--ink-soft); }
+  .btn-ghost:active { transform: scale(0.97); }
+  .btn .arr { transition: transform 440ms var(--ease); }
+  .btn:hover .arr { transform: translateX(4px); }
+  .nav-toggle {
+    display: none; background: none; border: 1px solid var(--border-strong); color: var(--text);
+    width: 44px; height: 44px; border-radius: var(--radius-sm); cursor: pointer;
+    align-items: center; justify-content: center; transition: background 360ms ease;
+  }
+  .nav-toggle:hover { background: var(--ink-soft); }
+  .nav-toggle svg { width: 22px; height: 22px; }
+  @media (max-width: 879px) {
+    .nav-toggle { display: inline-flex; }
+    .nav-links {
+      position: fixed; top: 70px; left: 0; right: 0; z-index: 49;
+      flex-direction: column; align-items: stretch; gap: 2px;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 12px 24px 18px; transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: opacity 360ms ease, transform 360ms ease;
+    }
+    .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .nav-links > li > a { display: block; padding: 12px 2px; border-bottom: 1px solid var(--border); }
+    .nav-links > li > a::after { display: none; }
+    .nav-links .nav-cta-mobile { display: block; margin-top: 18px; width: 100%; }
+    .nav-links .nav-cta-mobile .btn { width: 100%; margin-top: 14px; }
+  }
+
+  /* ---------- Services menu (fine-dining style, mobile nav) ---------- */
+  .services-menu {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px 22px 22px; box-shadow: var(--shadow-sm);
+  }
+  .menu-label {
+    text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--text-dim); display: flex; align-items: center; gap: 12px;
+  }
+  .menu-label::before, .menu-label::after { content: ""; flex: 1; height: 1px; background: var(--border-strong); }
+  .menu-title {
+    text-align: center; font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700;
+    letter-spacing: 0.01em; margin: 10px 0 2px; color: var(--text);
+  }
+  .menu-title span { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); margin-top: 5px; }
+  .menu-list { list-style: none; margin-top: 16px; }
+  .menu-item { padding: 13px 2px; border-bottom: 1px dashed var(--border); }
+  .menu-item:last-of-type { border-bottom: none; }
+  .menu-item .row { display: flex; align-items: baseline; gap: 10px; }
+  .menu-item .num { font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--text-dim); letter-spacing: 0.05em; flex: none; }
+  .menu-item .name { font-family: "Playfair Display", Georgia, serif; font-size: 17px; font-weight: 600; color: var(--text); }
+  .menu-item .dots { flex: 1; border-bottom: 1px dotted var(--border-strong); transform: translateY(-4px); }
+  .menu-item .desc { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; padding-left: 24px; }
+  .menu-foot { display: flex; gap: 18px; justify-content: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .menu-foot a { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity 360ms ease; }
+  .menu-foot a:hover { opacity: 0.65; }
+  .menu-foot svg { width: 15px; height: 15px; }
+
+  /* ---------- Hero ---------- */
+  .hero { background: linear-gradient(180deg, #fbfbfb 0%, #ffffff 100%); border-bottom: 1px solid var(--border); padding: 122px 0 114px; }
+  .hero .container { display: grid; gap: 68px; grid-template-columns: 1fr; align-items: center; }
+  @media (min-width: 920px) { .hero .container { grid-template-columns: 1.08fr 0.92fr; } }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); background: var(--ink-soft); border-radius: 999px; padding: 7px 14px; margin-bottom: 22px;
+  }
+  .hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -0.02em; }
+  .hero h1 .underline { position: relative; white-space: nowrap; }
+  .hero h1 .underline::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.14em;
+    background: var(--ink); opacity: 0.14; border-radius: 2px;
+    transform: scaleX(1); transform-origin: left; animation: inkIn 1800ms var(--ease) 400ms both;
+  }
+  @keyframes inkIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-lead { margin: 30px 0 38px; max-width: 560px; color: var(--text-muted); font-size: 18px; }
+  .hero-lead strong { color: var(--text); font-weight: 600; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-trust { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 50px; }
+  .hero-trust span { display: inline-flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 14px; }
+  .hero-trust svg { width: 17px; height: 17px; color: var(--ink); }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: var(--shadow); padding: 34px;
+    transition: transform 600ms var(--ease), box-shadow 600ms var(--ease);
+  }
+  .hero-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.13); }
+  .hero-card h3 { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .hero-card ul { list-style: none; display: grid; gap: 4px; }
+  .hero-card li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text); padding: 13px 0; border-bottom: 1px dashed var(--border); transition: padding-left 440ms var(--ease); }
+  .hero-card li:hover { padding-left: 6px; }
+  .hero-card li:last-child { border-bottom: none; }
+  .hero-card li svg { width: 18px; height: 18px; color: var(--ink); flex: none; transition: transform 440ms var(--ease); }
+  .hero-card li:hover svg { transform: scale(1.15); }
+  .hero-card .note { margin-top: 14px; font-size: 13px; color: var(--text-dim); }
+  .hero-card .badge { display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--ink); background: var(--ink-soft); border-radius: 6px; padding: 2px 8px; margin-left: auto; }
+
+  /* ---------- Stats ---------- */
+  .stats { border-bottom: 1px solid var(--border); background: var(--bg-2); }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 880px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat { padding: 34px 22px; text-align: center; border-left: 1px solid var(--border); }
+  .stat:first-child { border-left: none; }
+  .stat b { display: block; font-family: var(--font-head); font-weight: 800; font-size: 32px; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat b small { font-size: 18px; }
+  .stat span { display: block; margin-top: 6px; color: var(--text-dim); font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 118px 0; }
+  .section-alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-head { max-width: 640px; margin-bottom: 64px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--ink); display: inline-block; border-radius: 2px; transition: width 600ms var(--ease); }
+  .section-head:hover .eyebrow::before { width: 40px; }
+  .section-head h2 { font-family: var(--font-head); font-weight: 800; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; letter-spacing: -0.015em; }
+  .section-head p { margin-top: 14px; color: var(--text-muted); font-size: 17px; }
+
+  /* ---------- Services ---------- */
+  .services-grid { display: grid; gap: 34px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+  .service-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 40px 36px; display: flex; flex-direction: column; text-decoration: none;
+    transition: border-color 480ms var(--ease), transform 480ms var(--ease), box-shadow 480ms var(--ease);
+  }
+  .service-card:hover { border-color: var(--ink); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .service-card .icon {
+    width: 46px; height: 46px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    background: var(--ink-soft); margin-bottom: 18px;
+    transition: background 480ms var(--ease), transform 480ms var(--ease);
+  }
+  .service-card:hover .icon { background: var(--ink); transform: scale(1.06) rotate(-4deg); }
+  .service-card .icon svg { width: 23px; height: 23px; color: var(--ink); transition: color 480ms var(--ease); }
+  .service-card:hover .icon svg { color: #fff; }
+  .service-card h3 { font-family: var(--font-head); font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .service-card .desc { color: var(--text-muted); font-size: 15px; margin-bottom: 16px; }
+  .service-card ul { list-style: none; display: grid; gap: 12px; flex: 1; margin-bottom: 18px; }
+  .service-card li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--text); }
+  .service-card li svg { width: 16px; height: 16px; color: var(--ink); flex: none; margin-top: 4px; transition: transform 400ms var(--ease); }
+  .service-card li:hover svg { transform: scale(1.25); }
+  .service-card .link {
+    display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14.5px; color: var(--ink);
+  }
+  .service-card .link svg { width: 16px; height: 16px; transition: transform 440ms var(--ease); }
+  .service-card:hover .link svg { transform: translateX(4px); }
+
+  /* ---------- How it works ---------- */
+  .steps-grid { display: grid; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
+  .step { background: var(--surface); padding: 40px 32px; transition: background 480ms var(--ease); }
+  .step:hover { background: var(--surface-2); }
+  .step .num { font-family: var(--font-head); font-weight: 800; font-size: 30px; color: #d2d2d2; line-height: 1; margin-bottom: 14px; transition: color 480ms var(--ease); }
+  .step:hover .num { color: var(--ink); }
+  .step h3 { font-family: var(--font-head); font-size: 17px; font-weight: 700; margin-bottom: 7px; }
+  .step p { font-size: 14.5px; color: var(--text-muted); }
+
+  /* ---------- Why ---------- */
+  .why-grid { display: grid; gap: 34px; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+  .why-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 38px 34px; transition: transform 480ms var(--ease), border-color 480ms var(--ease), box-shadow 480ms var(--ease); }
+  .why-card:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: var(--shadow-sm); }
+  .why-card .icon { width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--ink-soft); margin-bottom: 16px; transition: transform 480ms var(--ease); }
+  .why-card:hover .icon { transform: scale(1.08) rotate(-4deg); }
+  .why-card .icon svg { width: 21px; height: 21px; color: var(--ink); }
+  .why-card h3 { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .why-card p { font-size: 15px; color: var(--text-muted); }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 760px; }
+  .faq details {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    margin-bottom: 20px; overflow: hidden;
+    transition: border-color 480ms var(--ease), box-shadow 480ms var(--ease);
+  }
+  .faq details:hover { border-color: var(--border-strong); }
+  .faq summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 22px; font-family: var(--font-head); font-weight: 700; font-size: 16.5px;
+    transition: padding-left 480ms var(--ease);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .chev { flex: none; color: var(--ink); transition: transform 520ms var(--ease); }
+  .faq summary .chev svg { width: 18px; height: 18px; }
+  .faq details[open] summary { padding-left: 24px; }
+  .faq details[open] summary .chev { transform: rotate(180deg); }
+  .faq details[open] { border-color: var(--ink); box-shadow: var(--shadow-sm); }
+  .answer-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 640ms var(--ease); }
+  .faq details[open] .answer-wrap { grid-template-rows: 1fr; }
+  .answer-wrap .answer { overflow: hidden; }
+  .faq details .answer { padding: 0 20px 18px; color: var(--text-muted); font-size: 15px; }
+
+  /* ---------- CTA ---------- */
+  .cta-band {
+    background: linear-gradient(135deg, #141414 0%, #000000 100%); color: #fff;
+    border-radius: 18px; padding: 72px 64px; text-align: center;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: ""; position: absolute; width: 460px; height: 460px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 62%);
+    top: -240px; right: -120px; pointer-events: none;
+  }
+  .cta-band::after {
+    content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+    bottom: -220px; left: -100px; pointer-events: none;
+  }
+  .cta-band > .container-inner { position: relative; }
+  .cta-band h2 { font-family: var(--font-head); font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.015em; margin-bottom: 12px; }
+  .cta-band p { color: rgba(255, 255, 255, 0.85); font-size: 17px; max-width: 560px; margin: 0 auto 28px; }
+  .cta-band .btn-white { background: #fff; color: #111; }
+  .cta-band .btn-white:hover { background: #ececec; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30); }
+  .cta-band .btn-white:active { transform: scale(0.97); }
+  .cta-band .btn-outline-white { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+  .cta-band .btn-outline-white:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+  .cta-band .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; gap: 40px; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .contact-info h2 { font-family: var(--font-head); font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.015em; margin-bottom: 16px; }
+  .contact-info p { color: var(--text-muted); font-size: 17px; margin-bottom: 24px; }
+  .contact-list { list-style: none; display: grid; gap: 24px; }
+  .contact-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-muted); font-size: 15.5px; transition: transform 400ms var(--ease); }
+  .contact-list li:hover { transform: translateX(4px); }
+  .contact-list svg { width: 20px; height: 20px; color: var(--ink); flex: none; margin-top: 3px; }
+  .contact-list strong { color: var(--text); font-weight: 600; }
+  .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 40px 38px; box-shadow: var(--shadow-sm); }
+  .form-card h3 { font-family: var(--font-head); font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+  .form-card > p { color: var(--text-dim); font-size: 14px; margin-bottom: 22px; }
+  .field { margin-bottom: 24px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--bg-2); color: var(--text); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm); padding: 12px 14px; font-family: var(--font-body); font-size: 15px;
+    transition: border-color 400ms var(--ease), background 400ms var(--ease), box-shadow 400ms var(--ease);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); background: #fff; outline: none; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06); }
+  .field textarea { resize: vertical; min-height: 84px; }
+  .form-card .btn { width: 100%; margin-top: 4px; }
+  .form-note { margin-top: 12px; font-size: 13px; color: var(--text-dim); text-align: center; }
+  .form-ok { display: none; text-align: center; padding: 34px 10px; }
+  .form-ok.show { display: block; }
+  .form-ok .mark { width: 54px; height: 54px; margin: 0 auto 16px; color: var(--ink); animation: popIn 900ms var(--ease); }
+  @keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .form-ok p { color: var(--text-muted); }
+
+  /* ---------- Footer ---------- */
+  .footer { border-top: 1px solid var(--border); background: var(--bg-2); padding: 72px 0 34px; }
+  .footer-grid { display: grid; gap: 36px; grid-template-columns: 1fr; margin-bottom: 38px; }
+  @media (min-width: 880px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+  .footer .brand { margin-bottom: 14px; }
+  .footer-about { color: var(--text-dim); font-size: 14.5px; max-width: 360px; }
+  .footer h4 { font-family: var(--font-head); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+  .footer-links { list-style: none; display: grid; gap: 9px; }
+  .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 14.5px; position: relative; width: fit-content; transition: color 360ms ease; }
+  .footer-links a::after {
+    content: ""; position: absolute; left: 0; bottom: -2px; height: 1.5px; width: 100%; background: var(--ink);
+    transform: scaleX(0); transform-origin: left; transition: transform 480ms var(--ease);
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-links a:hover::after { transform: scaleX(1); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 20px;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    color: var(--text-dim); font-size: 13px;
+  }
+  .footer-bottom a { color: var(--text-dim); transition: color 360ms ease; }
+  .footer-bottom a:hover { color: var(--ink); }
+
+  /* ---------- Language toggle ---------- */
+  .lang-toggle { display: flex; align-items: center; gap: 2px; background: var(--ink-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px; flex: none; }
+  .lang-btn { border: none; background: transparent; font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text-dim); padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: background 400ms var(--ease), color 400ms var(--ease); }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active { background: var(--ink); color: #fff; }
+
+  /* ---------- Pricing ---------- */
+  .price-toggle { display: inline-flex; gap: 2px; background: var(--ink-soft); border: 1px solid var(--border); border-radius: 999px; padding: 3px; margin-bottom: 42px; }
+  .price-toggle-btn { border: none; background: transparent; font-family: var(--font-body); font-size: 14px; font-weight: 600; color: var(--text-dim); padding: 9px 20px; border-radius: 999px; cursor: pointer; transition: background 400ms var(--ease), color 400ms var(--ease); }
+  .price-toggle-btn:hover { color: var(--text); }
+  .price-toggle-btn.active { background: var(--ink); color: #fff; }
+  .pricing-grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+  .plan-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 30px; display: flex; flex-direction: column; position: relative; transition: transform 480ms var(--ease), box-shadow 480ms var(--ease); }
+  .plan-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .plan-card.featured { background: var(--ink); color: #fff; }
+  .plan-badge {
+    position: absolute; top: -11px; right: 22px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; background: var(--ink); color: #fff; border-radius: 999px; padding: 5px 12px;
+  }
+  .plan-card.featured .plan-badge { background: #fff; color: var(--ink); }
+  .plan-card h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .plan-desc { font-size: 14.5px; color: var(--text-muted); margin-bottom: 6px; }
+  .plan-card.featured .plan-desc { color: rgba(255, 255, 255, 0.75); }
+  .plan-price { display: flex; align-items: baseline; gap: 7px; margin: 18px 0 20px; flex-wrap: wrap; }
+  .price-num { font-family: var(--font-head); font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+  .price-unit { font-size: 15px; font-weight: 700; color: var(--text-dim); }
+  .plan-card.featured .price-unit { color: rgba(255, 255, 255, 0.7); }
+  .plan-price .per-period { font-size: 13px; color: var(--text-dim); }
+  .plan-price .plan-period { display: none; font-size: 13px; color: var(--text-dim); }
+  .plan-price .plan-period.show { display: inline; }
+  .plan-price .per-period.no { display: none; }
+  .plan-card.featured .per-period, .plan-card.featured .plan-period { color: rgba(255, 255, 255, 0.7); }
+  .plan-features { list-style: none; display: grid; gap: 10px; flex: 1; margin-bottom: 24px; }
+  .plan-features li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; color: var(--text); }
+  .plan-features li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; margin-top: 8px; }
+  .plan-card.featured .plan-features li { color: rgba(255, 255, 255, 0.92); }
+  .plan-card.featured .plan-features li::before { background: #fff; }
+  .plan-card .btn { width: 100%; }
+  .plan-card.featured .btn { background: #fff; color: var(--ink); }
+  .plan-card.featured .btn:hover { background: #ececec; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
+  .pricing-save-note { margin-top: 22px; font-size: 13.5px; color: var(--text-dim); text-align: center; }
+
+  /* ---------- Extra micro-interactions ---------- */
+  .menu-item { transition: background 400ms var(--ease), padding-left 400ms var(--ease); border-radius: var(--radius-sm); }
+  .menu-item:hover { background: var(--ink-soft); padding-left: 8px; }
+  .menu-item .num { transition: color 400ms var(--ease); }
+  .menu-item:hover .num { color: var(--ink); }
+  .menu-item .name { display: inline-block; transition: transform 400ms var(--ease); }
+  .menu-item:hover .name { transform: translateX(4px); }
+
+  .plan-card { transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease); }
+  .plan-card:active { transform: scale(0.975); }
+  .plan-features li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; color: var(--text); transition: transform 400ms var(--ease), color 400ms var(--ease); }
+  .plan-features li:hover { transform: translateX(5px); color: var(--ink); }
+  .plan-card.featured .plan-features li:hover { color: #fff; }
+  .plan-features li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; margin-top: 8px; transition: transform 400ms var(--ease), background 400ms var(--ease); }
+  .plan-features li:hover::before { transform: scale(1.6); }
+  .plan-card.featured .plan-features li::before { background: #fff; }
+
+  .price-num { display: inline-block; transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
+  .price-num.price-swap { opacity: 0; transform: translateY(12px) scale(0.94); }
+
+  .stat { transition: background 400ms var(--ease); }
+  .stat:hover { background: var(--surface-2); }
+  .stat b { display: inline-block; transition: transform 400ms var(--ease); }
+  .stat:hover b { transform: translateY(-4px); }
+
+  .badge { display: inline-block; transition: transform 400ms var(--ease), background 400ms var(--ease); }
+  .badge:hover { transform: scale(1.1); background: var(--ink); color: #fff; }
+
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink); }
+
+  .faq details .chev { transition: transform 400ms var(--ease); }
+  .lang-toggle { transition: border-color 400ms var(--ease); }
+  .lang-toggle:hover { border-color: var(--ink); }
+
+  /* ---------- Reveal / stagger ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1200ms var(--ease), transform 1200ms var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .service-card, .why-card, .step, .nav-links, .footer-links a, .hero-card, .stat, .menu-item, .plan-card, .plan-features li, .price-num, .badge, .field input, .field select, .field textarea { transition: none !important; }
+    .hero h1 .underline::after { animation: none; transform: scaleX(1); }
+  }
+  /* ---------- Mobile polish ---------- */
+  * { -webkit-tap-highlight-color: transparent; }
+  body.menu-open { overflow: hidden; }
+  @media (max-width: 879px) {
+    .header .container { padding-left: calc(24px + env(safe-area-inset-left)); padding-right: calc(24px + env(safe-area-inset-right)); }
+    .footer { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+    .field input, .field select, .field textarea { font-size: 16px; }
+    .lang-btn { padding: 9px 14px; }
+    .hero-card { padding: 24px 22px; }
+    .plan-card { padding: 30px 24px; }
+  }
+  /* Touch devices: neutralise sticky hover states */
+  @media (hover: none), (pointer: coarse) {
+    .btn:hover { transform: none; box-shadow: none; }
+    .btn-primary:hover { background: var(--ink); box-shadow: none; }
+    .btn-ghost:hover { background: transparent; border-color: var(--border-strong); color: var(--text); }
+    .service-card:hover, .why-card:hover, .plan-card:hover, .hero-card:hover, .step:hover { transform: none; box-shadow: none; }
+    .service-card:hover { border-color: var(--border); }
+    .service-card:hover .icon { background: var(--ink-soft); transform: none; }
+    .service-card:hover .icon svg { color: var(--ink); }
+    .why-card:hover .icon { transform: none; }
+    .step:hover { background: var(--surface); }
+    .step:hover .num { color: #d2d2d2; }
+    .nav-links > li > a:hover::after { transform: scaleX(0); }
+    .footer-links a:hover::after { transform: scaleX(0); }
+    .badge:hover { transform: none; background: var(--ink-soft); color: var(--ink); }
+    .contact-list li:hover { transform: none; }
+    .menu-item:hover { background: transparent; padding-left: 2px; }
+    .menu-item:hover .name { transform: none; }
+    .plan-features li:hover { transform: none; color: var(--text); }
+    .plan-features li:hover::before { transform: none; }
+    .stat:hover { background: transparent; }
+    .stat:hover b { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="B.M.F home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-3.8-6.5-9V5.5L12 3l6.5 2.5V12c0 5.2-6.5 9-6.5 9Z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
+      </span>
+      <span class="brand-name">B.M.F<span class="sub" data-i18n="brand-sub">Backrooms Military Force</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" class="active" data-i18n="nav-services">Services</a></li>
+        <li><a href="#how" data-i18n="nav-how">How it works</a></li>
+        <li><a href="#why" data-i18n="nav-why">Why us</a></li>
+        <li><a href="#faq" data-i18n="nav-faq">FAQ</a></li>
+        <li class="nav-cta-mobile">
+          <div class="services-menu">
+            <p class="menu-label" data-i18n="menu-label">The Menu</p>
+            <h3 class="menu-title"><span data-i18n="menu-title">Our Services</span><span data-i18n="menu-sub">What we offer</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item"><span class="row"><span class="num">01</span><span class="name" data-i18n="menu-1">Life Support</span><span class="dots"></span></span><span class="desc" data-i18n="menu-1d">Essentials — almond water, food, clothing, medicine</span></li>
+              <li class="menu-item"><span class="row"><span class="num">02</span><span class="name" data-i18n="menu-2">Defense Supply</span><span class="dots"></span></span><span class="desc" data-i18n="menu-2d">Protection equipment, responsibly issued</span></li>
+              <li class="menu-item"><span class="row"><span class="num">03</span><span class="name" data-i18n="menu-3">Training Courses</span><span class="dots"></span></span><span class="desc" data-i18n="menu-3d">Skills that keep you and your group safe</span></li>
+              <li class="menu-item"><span class="row"><span class="num">04</span><span class="name" data-i18n="menu-4">Protection &amp; Escort</span><span class="dots"></span></span><span class="desc" data-i18n="menu-4d">Trained operators by your side</span></li>
+              <li class="menu-item"><span class="row"><span class="num">05</span><span class="name" data-i18n="menu-5">Custom Requests</span><span class="dots"></span></span><span class="desc" data-i18n="menu-5d">Anything else that helps you live safely</span></li>
+              <li class="menu-item"><span class="row"><span class="num">06</span><span class="name" data-i18n="menu-6">Free Assessment</span><span class="dots"></span></span><span class="desc" data-i18n="menu-6d">Advice and a quote, no obligation</span></li>
+            </ul>
+            <div class="menu-foot">
+              <a href="#services"><span data-i18n="menu-viewall">View all</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a href="#contact"><span data-i18n="menu-request">Request support</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary nav-cta magnetic" href="#contact"><span data-i18n="nav-cta">Request support</span><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn" data-lang="en" type="button" aria-pressed="true">EN</button>
+      <button class="lang-btn" data-lang="zh" type="button" aria-pressed="false">中文</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="hero-kicker" data-i18n="hero-kicker">Civilian services · The Backrooms</span>
+        <h1><span data-i18n="hero-title-pre">Safety and peace,</span> <span class="underline" data-i18n="hero-title-mid">delivered</span> <span data-i18n="hero-title-post">to your level.</span></h1>
+        <p class="hero-lead" data-i18n="hero-lead">B.M.F is a service organization for wanderers across the Backrooms: everyday essentials, protection equipment, practical training, and dedicated escort — clear terms, fair prices, fast response.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary magnetic" href="#services"><span data-i18n="hero-cta1">Browse services</span><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero-cta2">Request support</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="hero-trust-1">No upfront fees for verified shelters</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="hero-trust-2">All services include follow-up</span></span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 data-i18n="hero-card-title">Popular services</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9Z"/><path d="M9 21V12h6v9"/></svg><span data-i18n="hero-card-1">Almond water &amp; food rations</span> <span class="badge" data-i18n="hero-badge-1">In stock</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="hero-card-2">Personal protection kits</span> <span class="badge" data-i18n="hero-badge-2">Certified</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M8 7h8m-8 4h6"/></svg><span data-i18n="hero-card-3">Defense &amp; safety courses</span> <span class="badge" data-i18n="hero-badge-3">Weekly</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span data-i18n="hero-card-4">Bodyguard &amp; escort details</span> <span class="badge" data-i18n="hero-badge-4">On call</span></li>
+        </ul>
+        <p class="note" data-i18n="hero-note">Example overview — full catalog on request.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="B.M.F at a glance">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><b><span data-count="12000">0</span><small>+</small></b><span data-i18n="stat-1">Wanderers served</span></div>
+        <div class="stat"><b><span data-count="88.7" data-decimals="1">0</span><small>%</small></b><span data-i18n="stat-2">Service success rate</span></div>
+        <div class="stat"><b><span data-count="9">0</span><small>+</small></b><span data-i18n="stat-3">Levels we operate on</span></div>
+        <div class="stat"><b><span data-static>24/7</span></b><span data-i18n="stat-4">Support hotline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="sec-services-eyebrow">Services</span>
+        <h2 data-i18n="sec-services-title">Everything a wanderer needs</h2>
+        <p data-i18n="sec-services-sub">Five service lines, one request form. Prices quoted up front — no surprises.</p>
+      </div>
+      <div class="services-grid">
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9Z"/><path d="M9 21V12h6v9"/></svg></div>
+          <h3 data-i18n="svc1-t">Life Support</h3>
+          <p class="desc" data-i18n="svc1-d">Everyday essentials delivered to your shelter or outpost.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc1-1">Almond water &amp; food rations</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc1-2">Clothing, bedding &amp; hygiene kits</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc1-3">Basic medicine &amp; first-aid supplies</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc1-link">Request supply</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3 data-i18n="svc2-t">Defense Supply</h3>
+          <p class="desc" data-i18n="svc2-d">Personal and community protection equipment, issued responsibly.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc2-1">Firearms, ammunition &amp; shields</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc2-2">Armor, barricades &amp; outpost kits</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc2-3">Safety briefing with every purchase</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc2-link">Request equipment</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M8 7h8m-8 4h6"/></svg></div>
+          <h3 data-i18n="svc3-t">Training Courses</h3>
+          <p class="desc" data-i18n="svc3-d">Practical skills that keep you and your group safe.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc3-1">Entity evasion &amp; safe movement</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc3-2">Barricades, outpost defense &amp; first aid</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc3-3">Firearm safety &amp; handling</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc3-link">See schedule</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div>
+          <h3 data-i18n="svc4-t">Protection &amp; Escort</h3>
+          <p class="desc" data-i18n="svc4-d">Trained operators by your side when the route is risky.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc4-1">Personal bodyguard details</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc4-2">Expedition &amp; supply-run escorts</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc4-3">Outpost &amp; convoy security</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc4-link">Hire a detail</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3 data-i18n="svc5-t">Custom Requests</h3>
+          <p class="desc" data-i18n="svc5-d">Anything else — if it helps people live safely, we can help.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc5-1">Reconnaissance &amp; route surveys</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc5-2">Evacuation &amp; relocation support</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc5-3">Shelters, relays &amp; humanitarian aid</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc5-link">Ask us</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+        <a class="service-card reveal" href="#contact">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3 data-i18n="svc6-t">Need help deciding?</h3>
+          <p class="desc" data-i18n="svc6-d">Tell us your situation — we will recommend the right service and price.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc6-1">Free assessment, no obligation</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc6-2">Response within the hour</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-i18n="svc6-3">We speak your level's language</span></li>
+          </ul>
+          <span class="link"><span data-i18n="svc6-link">Get a quote</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="sec-how-eyebrow">How it works</span>
+        <h2 data-i18n="sec-how-title">From request to delivery in four steps</h2>
+        <p data-i18n="sec-how-sub">Simple process, no fine print. Most requests are answered within the hour.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="num">01</div>
+          <h3 data-i18n="step1-t">Contact us</h3>
+          <p data-i18n="step1-d">Radio, terminal, or the request form — whichever is easiest for you.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">02</div>
+          <h3 data-i18n="step2-t">Assessment</h3>
+          <p data-i18n="step2-d">We evaluate your needs, location, and risk level — free of charge.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">03</div>
+          <h3 data-i18n="step3-t">Assignment</h3>
+          <p data-i18n="step3-d">You get a clear quote and a team matched to your situation.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">04</div>
+          <h3 data-i18n="step4-t">Delivery</h3>
+          <p data-i18n="step4-d">Service delivered on schedule, with follow-up included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="sec-why-eyebrow">Why B.M.F</span>
+        <h2 data-i18n="sec-why-title">Trusted by wanderers, not feared by them</h2>
+        <p data-i18n="sec-why-sub">We sell services, not intimidation. Here is what you can count on.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h3 data-i18n="why1-t">Fair &amp; transparent</h3>
+          <p data-i18n="why1-d">Clear quotes before you commit. Verified shelters get essentials free of charge.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3 data-i18n="why2-t">Fast response</h3>
+          <p data-i18n="why2-d">Units positioned across 9+ habitable levels, on call around the clock.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3 data-i18n="why3-t">Trained &amp; accountable</h3>
+          <p data-i18n="why3-d">Certified operators, 88.7% success rate, and a standing promise of care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="sec-faq-eyebrow">FAQ</span>
+        <h2 data-i18n="sec-faq-title">Common questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary><span data-i18n="faq1q">Is the service really available to any wanderer?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="answer-wrap"><div class="answer" data-i18n="faq1a">Yes. Every wanderer can request our services regardless of level, faction, or background. Verified shelters and settlements receive basic life support free of charge.</div></div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq2q">Do I need to pay in advance?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="answer-wrap"><div class="answer" data-i18n="faq2a">No. You receive a written quote after the free assessment. Payment is collected on delivery, and you can pay in almond water, barter goods, or service trade.</div></div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq3q">Can you operate on my level?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="answer-wrap"><div class="answer" data-i18n="faq3a">We maintain a permanent presence on 9+ habitable levels and run scheduled routes to many more. If your level is off-route, we will tell you honestly and help plan an alternative.</div></div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq4q">Do you sell weapons to anyone?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="answer-wrap"><div class="answer" data-i18n="faq4a">Defense equipment is issued responsibly: a safety briefing is always included, and we do not equip groups known to prey on other wanderers. Our goal is protection, not escalation.</div></div>
+        </details>
+        <details>
+          <summary><span data-i18n="faq5q">How fast is the response?</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+          <div class="answer-wrap"><div class="answer" data-i18n="faq5a">Initial response within the hour, 24/7. Emergency protection details aim for under 30 minutes in secured sectors.</div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section section-alt" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="pricing-eyebrow">Pricing</span>
+        <h2 data-i18n="pricing-title">Simple pricing, honest terms</h2>
+        <p data-i18n="pricing-sub">Pay per delivery, or join a care plan and save. Prices in almond water (AW).</p>
+      </div>
+      <div class="price-toggle" role="group" aria-label="Billing mode">
+        <button class="price-toggle-btn active" data-mode="per" type="button" data-i18n="pricing-mode-per">Per service</button>
+        <button class="price-toggle-btn" data-mode="plan" type="button" data-i18n="pricing-mode-plan">Care plan</button>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan-card reveal">
+          <h3 data-i18n="plan1-name">Essential</h3>
+          <p class="plan-desc" data-i18n="plan1-desc">Everyday essentials and basic protection for individuals and small shelters.</p>
+          <div class="plan-price">
+            <span class="price-num" data-per="20" data-plan="150">20</span><span class="price-unit">AW</span>
+            <span class="per-period" data-i18n="p-per">per delivery</span>
+            <span class="plan-period" data-i18n="p-plan">per month</span>
+          </div>
+          <ul class="plan-features">
+            <li data-i18n="plan1-f1">Almond water &amp; food rations</li>
+            <li data-i18n="plan1-f2">Clothing &amp; hygiene kits</li>
+            <li data-i18n="plan1-f3">Basic first-aid pack</li>
+            <li data-i18n="plan1-f4">Monthly safety briefing</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-i18n="plan-cta">Choose plan</a>
+        </div>
+        <div class="plan-card featured reveal">
+          <span class="plan-badge" data-i18n="plan-badge">Most popular</span>
+          <h3 data-i18n="plan2-name">Standard</h3>
+          <p class="plan-desc" data-i18n="plan2-desc">Supplies, defense equipment, and training for communities and settlements.</p>
+          <div class="plan-price">
+            <span class="price-num" data-per="50" data-plan="380">50</span><span class="price-unit">AW</span>
+            <span class="per-period" data-i18n="p-per">per delivery</span>
+            <span class="plan-period" data-i18n="p-plan">per month</span>
+          </div>
+          <ul class="plan-features">
+            <li data-i18n="plan2-f1">Everything in Essential</li>
+            <li data-i18n="plan2-f2">Defense equipment &amp; armor</li>
+            <li data-i18n="plan2-f3">Two training sessions per month</li>
+            <li data-i18n="plan2-f4">Priority response channel</li>
+          </ul>
+          <a class="btn" href="#contact" data-i18n="plan-cta">Choose plan</a>
+        </div>
+        <div class="plan-card reveal">
+          <h3 data-i18n="plan3-name">Premium</h3>
+          <p class="plan-desc" data-i18n="plan3-desc">All-inclusive care: supplies, equipment, training, and dedicated escort.</p>
+          <div class="plan-price">
+            <span class="price-num" data-per="120" data-plan="900">120</span><span class="price-unit">AW</span>
+            <span class="per-period" data-i18n="p-per">per delivery</span>
+            <span class="plan-period" data-i18n="p-plan">per month</span>
+          </div>
+          <ul class="plan-features">
+            <li data-i18n="plan3-f1">Everything in Standard</li>
+            <li data-i18n="plan3-f2">24/7 personal escort access</li>
+            <li data-i18n="plan3-f3">Unlimited training courses</li>
+            <li data-i18n="plan3-f4">Dedicated liaison officer</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-i18n="plan-cta">Choose plan</a>
+        </div>
+      </div>
+      <p class="pricing-save-note" data-i18n="pricing-save-note">Care plans save about 25% compared to per-service rates.</p>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div class="container-inner">
+          <h2 data-i18n="cta-title">Ready when you are.</h2>
+          <p data-i18n="cta-p">Tell us where you are and what you need — we will take it from there. Free assessment, clear quote, no obligation.</p>
+          <div class="ctas">
+            <a class="btn btn-white magnetic" href="#contact"><span data-i18n="cta-1">Request support</span><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+            <a class="btn btn-outline-white" href="#services" data-i18n="cta-2">Browse services</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow" data-i18n="contact-eyebrow">Contact</span>
+        <h2 data-i18n="contact-title">Let us help</h2>
+        <p data-i18n="contact-p">One request form reaches the nearest B.M.F unit. We reply within the hour, around the clock.</p>
+        <ul class="contact-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg><span><strong data-i18n="contact-1a">Radio hotline</strong> <span data-i18n="contact-1b">— frequency 141.7 MHz, all habitable levels</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9Z"/><path d="M9 21V12h6v9"/></svg><span><strong data-i18n="contact-2a">Nearest outpost</strong> <span data-i18n="contact-2b">— look for the B.M.F service signs</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg><span><strong data-i18n="contact-3a">Verified shelters</strong> <span data-i18n="contact-3b">— life support essentials at no cost</span></span></li>
+        </ul>
+      </div>
+      <div class="form-card" id="supportFormCard">
+        <h3 data-i18n="form-title">Request support</h3>
+        <p data-i18n="form-note-top">Sample form — connect it to your intake backend.</p>
+        <form id="supportForm" novalidate>
+          <div class="field">
+            <label for="f-name" data-i18n="form-name-label">Name / callsign</label>
+            <input id="f-name" name="name" type="text" placeholder="e.g. Wanderer K-117" data-i18n-ph="form-name-ph" required>
+          </div>
+          <div class="field">
+            <label for="f-level" data-i18n="form-level-label">Current level</label>
+            <select id="f-level" name="level">
+              <option value="" data-i18n="form-level-ph">Select your level…</option>
+              <option data-i18n="form-level-0">Level 0 — The Lobby</option>
+              <option data-i18n="form-level-1">Level 1 — Habitable Zone</option>
+              <option data-i18n="form-level-2">Level 2 — Pipe Dreams</option>
+              <option data-i18n="form-level-3">Level 3 — Electrical Station</option>
+              <option data-i18n="form-level-other">Other / Unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-need" data-i18n="form-need-label">What do you need?</label>
+            <select id="f-need" name="need">
+              <option value="" data-i18n="form-need-ph">Select a service…</option>
+              <option data-i18n="form-need-1">Life support supplies</option>
+              <option data-i18n="form-need-2">Defense equipment</option>
+              <option data-i18n="form-need-3">Training course</option>
+              <option data-i18n="form-need-4">Protection / escort</option>
+              <option data-i18n="form-need-5">Custom request</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg" data-i18n="form-msg-label">Details</label>
+            <textarea id="f-msg" name="message" placeholder="Situation, location, urgency…" data-i18n-ph="form-msg-ph"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit"><span data-i18n="form-submit">Send request</span><span class="arr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></button>
+          <p class="form-note" data-i18n="form-note">Demo template — no data is transmitted.</p>
+        </form>
+        <div class="form-ok" id="formOk" role="status">
+          <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg>
+          <p><strong data-i18n="form-ok-1">Request received.</strong><br><span data-i18n="form-ok-2">The nearest unit will reply within the hour.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="B.M.F home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-3.8-6.5-9V5.5L12 3l6.5 2.5V12c0 5.2-6.5 9-6.5 9Z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
+          </span>
+          <span class="brand-name">B.M.F<span class="sub" data-i18n="brand-sub">Backrooms Military Force</span></span>
+        </a>
+        <p class="footer-about" data-i18n="foot-about">Civilian services for the people of the Backrooms — essentials, protection, training, and escorts. Clear terms, fair prices, fast response.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot-h1">Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services" data-i18n="foot-l1">Life support</a></li>
+          <li><a href="#services" data-i18n="foot-l2">Defense supply</a></li>
+          <li><a href="#services" data-i18n="foot-l3">Training courses</a></li>
+          <li><a href="#services" data-i18n="foot-l4">Protection &amp; escort</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot-h2">B.M.F</h4>
+        <ul class="footer-links">
+          <li><a href="#how" data-i18n="foot-l5">How it works</a></li>
+          <li><a href="#why" data-i18n="foot-l6">Why us</a></li>
+          <li><a href="#faq" data-i18n="foot-l7">FAQ</a></li>
+          <li><a href="#contact" data-i18n="foot-l8">Request support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="foot-copy">© 2025 B.M.F — Backrooms Military Force. Template.</span>
+      <span><span data-i18n="foot-disc">Fictional organization inspired by </span><a href="https://backroomszh.miraheze.org/" target="_blank" rel="noopener">backroomszh.miraheze.org</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  var header = document.getElementById('header');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open menu');
+  }
+  navToggle.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    document.body.classList.toggle('menu-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  navLinks.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 880) closeMenu(); });
+
+  // Scroll: header shadow + active nav link
+  var sections = ['services', 'how', 'why', 'faq', 'pricing', 'contact'];
+  function onScroll() {
+    var pos = window.scrollY;
+    header.classList.toggle('scrolled', pos > 10);
+    var mark = pos + 120;
+    var current = '';
+    sections.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.offsetTop <= mark) current = id;
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      var href = a.getAttribute('href');
+      a.classList.toggle('active', href === '#' + current || (current === '' && href === '#services'));
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal on scroll with stagger
+  var reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reducedMotion) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var i = 0;
+    reveals.forEach(function (el) {
+      el.style.transitionDelay = ((i % 3) * 140) + 'ms';
+      i++;
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  // Count-up stats
+  var counters = document.querySelectorAll('[data-count]');
+  function formatNum(n, dec) {
+    return n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  if (counters.length && 'IntersectionObserver' in window && !reducedMotion) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var target = parseFloat(el.getAttribute('data-count'));
+        var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        var dur = 2400, start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = formatNum(target * eased, dec);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (c) { cio.observe(c); });
+  } else {
+    counters.forEach(function (c) {
+      c.textContent = formatNum(parseFloat(c.getAttribute('data-count')), parseInt(c.getAttribute('data-decimals') || '0', 10));
+    });
+  }
+
+  // Magnetic buttons (fine pointers only)
+  if (window.matchMedia('(pointer: fine)').matches && !reducedMotion) {
+    document.querySelectorAll('.magnetic').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) * 0.16;
+        var y = (e.clientY - r.top - r.height / 2) * 0.16;
+        btn.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+  }
+
+  // ---------- i18n (EN / 中文) ----------
+  var I18N = {
+    en: {
+      "nav-services": "Services", "nav-how": "How it works", "nav-why": "Why us", "nav-faq": "FAQ", "nav-cta": "Request support",
+      "brand-sub": "Backrooms Military Force",
+      "menu-label": "The Menu", "menu-title": "Our Services", "menu-sub": "What we offer",
+      "menu-1": "Life Support", "menu-1d": "Essentials — almond water, food, clothing, medicine",
+      "menu-2": "Defense Supply", "menu-2d": "Protection equipment, responsibly issued",
+      "menu-3": "Training Courses", "menu-3d": "Skills that keep you and your group safe",
+      "menu-4": "Protection & Escort", "menu-4d": "Trained operators by your side",
+      "menu-5": "Custom Requests", "menu-5d": "Anything else that helps you live safely",
+      "menu-6": "Free Assessment", "menu-6d": "Advice and a quote, no obligation",
+      "menu-viewall": "View all", "menu-request": "Request support",
+      "hero-kicker": "Civilian services · The Backrooms",
+      "hero-title-pre": "Safety and peace,", "hero-title-mid": "delivered", "hero-title-post": "to your level.",
+      "hero-lead": "B.M.F is a service organization for wanderers across the Backrooms: everyday essentials, protection equipment, practical training, and dedicated escort — clear terms, fair prices, fast response.",
+      "hero-cta1": "Browse services", "hero-cta2": "Request support",
+      "hero-trust-1": "No upfront fees for verified shelters", "hero-trust-2": "All services include follow-up",
+      "hero-card-title": "Popular services",
+      "hero-card-1": "Almond water & food rations", "hero-card-2": "Personal protection kits",
+      "hero-card-3": "Defense & safety courses", "hero-card-4": "Bodyguard & escort details",
+      "hero-badge-1": "In stock", "hero-badge-2": "Certified", "hero-badge-3": "Weekly", "hero-badge-4": "On call",
+      "hero-note": "Example overview — full catalog on request.",
+      "stat-1": "Wanderers served", "stat-2": "Service success rate", "stat-3": "Levels we operate on", "stat-4": "Support hotline",
+      "sec-services-eyebrow": "Services", "sec-services-title": "Everything a wanderer needs",
+      "sec-services-sub": "Five service lines, one request form. Prices quoted up front — no surprises.",
+      "svc1-t": "Life Support", "svc1-d": "Everyday essentials delivered to your shelter or outpost.",
+      "svc1-1": "Almond water & food rations", "svc1-2": "Clothing, bedding & hygiene kits", "svc1-3": "Basic medicine & first-aid supplies", "svc1-link": "Request supply",
+      "svc2-t": "Defense Supply", "svc2-d": "Personal and community protection equipment, issued responsibly.",
+      "svc2-1": "Firearms, ammunition & shields", "svc2-2": "Armor, barricades & outpost kits", "svc2-3": "Safety briefing with every purchase", "svc2-link": "Request equipment",
+      "svc3-t": "Training Courses", "svc3-d": "Practical skills that keep you and your group safe.",
+      "svc3-1": "Entity evasion & safe movement", "svc3-2": "Barricades, outpost defense & first aid", "svc3-3": "Firearm safety & handling", "svc3-link": "See schedule",
+      "svc4-t": "Protection & Escort", "svc4-d": "Trained operators by your side when the route is risky.",
+      "svc4-1": "Personal bodyguard details", "svc4-2": "Expedition & supply-run escorts", "svc4-3": "Outpost & convoy security", "svc4-link": "Hire a detail",
+      "svc5-t": "Custom Requests", "svc5-d": "Anything else — if it helps people live safely, we can help.",
+      "svc5-1": "Reconnaissance & route surveys", "svc5-2": "Evacuation & relocation support", "svc5-3": "Shelters, relays & humanitarian aid", "svc5-link": "Ask us",
+      "svc6-t": "Need help deciding?", "svc6-d": "Tell us your situation — we will recommend the right service and price.",
+      "svc6-1": "Free assessment, no obligation", "svc6-2": "Response within the hour", "svc6-3": "We speak your level's language", "svc6-link": "Get a quote",
+      "sec-how-eyebrow": "How it works", "sec-how-title": "From request to delivery in four steps",
+      "sec-how-sub": "Simple process, no fine print. Most requests are answered within the hour.",
+      "step1-t": "Contact us", "step1-d": "Radio, terminal, or the request form — whichever is easiest for you.",
+      "step2-t": "Assessment", "step2-d": "We evaluate your needs, location, and risk level — free of charge.",
+      "step3-t": "Assignment", "step3-d": "You get a clear quote and a team matched to your situation.",
+      "step4-t": "Delivery", "step4-d": "Service delivered on schedule, with follow-up included.",
+      "sec-why-eyebrow": "Why B.M.F", "sec-why-title": "Trusted by wanderers, not feared by them",
+      "sec-why-sub": "We sell services, not intimidation. Here is what you can count on.",
+      "why1-t": "Fair & transparent", "why1-d": "Clear quotes before you commit. Verified shelters get essentials free of charge.",
+      "why2-t": "Fast response", "why2-d": "Units positioned across 9+ habitable levels, on call around the clock.",
+      "why3-t": "Trained & accountable", "why3-d": "Certified operators, 88.7% success rate, and a standing promise of care.",
+      "sec-faq-eyebrow": "FAQ", "sec-faq-title": "Common questions",
+      "faq1q": "Is the service really available to any wanderer?", "faq1a": "Yes. Every wanderer can request our services regardless of level, faction, or background. Verified shelters and settlements receive basic life support free of charge.",
+      "faq2q": "Do I need to pay in advance?", "faq2a": "No. You receive a written quote after the free assessment. Payment is collected on delivery, and you can pay in almond water, barter goods, or service trade.",
+      "faq3q": "Can you operate on my level?", "faq3a": "We maintain a permanent presence on 9+ habitable levels and run scheduled routes to many more. If your level is off-route, we will tell you honestly and help plan an alternative.",
+      "faq4q": "Do you sell weapons to anyone?", "faq4a": "Defense equipment is issued responsibly: a safety briefing is always included, and we do not equip groups known to prey on other wanderers. Our goal is protection, not escalation.",
+      "faq5q": "How fast is the response?", "faq5a": "Initial response within the hour, 24/7. Emergency protection details aim for under 30 minutes in secured sectors.",
+      "pricing-eyebrow": "Pricing", "pricing-title": "Simple pricing, honest terms",
+      "pricing-sub": "Pay per delivery, or join a care plan and save. Prices in almond water (AW).",
+      "pricing-mode-per": "Per service", "pricing-mode-plan": "Care plan",
+      "p-per": "per delivery", "p-plan": "per month",
+      "plan1-name": "Essential", "plan1-desc": "Everyday essentials and basic protection for individuals and small shelters.",
+      "plan1-f1": "Almond water & food rations", "plan1-f2": "Clothing & hygiene kits", "plan1-f3": "Basic first-aid pack", "plan1-f4": "Monthly safety briefing",
+      "plan2-name": "Standard", "plan2-desc": "Supplies, defense equipment, and training for communities and settlements.",
+      "plan2-f1": "Everything in Essential", "plan2-f2": "Defense equipment & armor", "plan2-f3": "Two training sessions per month", "plan2-f4": "Priority response channel",
+      "plan3-name": "Premium", "plan3-desc": "All-inclusive care: supplies, equipment, training, and dedicated escort.",
+      "plan3-f1": "Everything in Standard", "plan3-f2": "24/7 personal escort access", "plan3-f3": "Unlimited training courses", "plan3-f4": "Dedicated liaison officer",
+      "plan-badge": "Most popular", "plan-cta": "Choose plan", "pricing-save-note": "Care plans save about 25% compared to per-service rates.",
+      "cta-title": "Ready when you are.", "cta-p": "Tell us where you are and what you need — we will take it from there. Free assessment, clear quote, no obligation.",
+      "cta-1": "Request support", "cta-2": "Browse services",
+      "contact-eyebrow": "Contact", "contact-title": "Let us help",
+      "contact-p": "One request form reaches the nearest B.M.F unit. We reply within the hour, around the clock.",
+      "contact-1a": "Radio hotline", "contact-1b": "— frequency 141.7 MHz, all habitable levels",
+      "contact-2a": "Nearest outpost", "contact-2b": "— look for the B.M.F service signs",
+      "contact-3a": "Verified shelters", "contact-3b": "— life support essentials at no cost",
+      "form-title": "Request support", "form-note-top": "Sample form — connect it to your intake backend.",
+      "form-name-label": "Name / callsign", "form-name-ph": "e.g. Wanderer K-117",
+      "form-level-label": "Current level", "form-level-ph": "Select your level…",
+      "form-level-0": "Level 0 — The Lobby", "form-level-1": "Level 1 — Habitable Zone",
+      "form-level-2": "Level 2 — Pipe Dreams", "form-level-3": "Level 3 — Electrical Station", "form-level-other": "Other / Unknown",
+      "form-need-label": "What do you need?", "form-need-ph": "Select a service…",
+      "form-need-1": "Life support supplies", "form-need-2": "Defense equipment", "form-need-3": "Training course",
+      "form-need-4": "Protection / escort", "form-need-5": "Custom request",
+      "form-msg-label": "Details", "form-msg-ph": "Situation, location, urgency…",
+      "form-submit": "Send request", "form-note": "Demo template — no data is transmitted.",
+      "form-ok-1": "Request received.", "form-ok-2": "The nearest unit will reply within the hour.",
+      "foot-about": "Civilian services for the people of the Backrooms — essentials, protection, training, and escorts. Clear terms, fair prices, fast response.",
+      "foot-h1": "Services", "foot-l1": "Life support", "foot-l2": "Defense supply", "foot-l3": "Training courses", "foot-l4": "Protection & escort",
+      "foot-h2": "B.M.F", "foot-l5": "How it works", "foot-l6": "Why us", "foot-l7": "FAQ", "foot-l8": "Request support",
+      "foot-copy": "© 2025 B.M.F — Backrooms Military Force. Template.",
+      "foot-disc": "Fictional organization inspired by "
+    },
+    zh: {
+      "nav-services": "服务", "nav-how": "合作流程", "nav-why": "为什么选我们", "nav-faq": "常见问题", "nav-cta": "请求支援",
+      "brand-sub": "后室军事力量",
+      "menu-label": "今日菜单", "menu-title": "我们的服务", "menu-sub": "我们能提供什么",
+      "menu-1": "生存物资", "menu-1d": "生活必需品——杏仁水、食物、衣物、药品",
+      "menu-2": "防御装备", "menu-2d": "保护装备，负责任发放",
+      "menu-3": "训练课程", "menu-3d": "让你和同伴保持安全的技能",
+      "menu-4": "护卫与保镖", "menu-4d": "训练有素的队员在你身边",
+      "menu-5": "定制服务", "menu-5d": "任何能让你安全生活的需求",
+      "menu-6": "免费评估", "menu-6d": "建议与报价，无任何义务",
+      "menu-viewall": "查看全部", "menu-request": "请求支援",
+      "hero-kicker": "平民服务 · 后室",
+      "hero-title-pre": "平安与安宁，", "hero-title-mid": "送达", "hero-title-post": "你所在的层级。",
+      "hero-lead": "B.M.F 是服务于后室流浪者的服务机构：日常必需品、防护装备、实用训练与专业护卫——条款清晰、价格公道、响应迅速。",
+      "hero-cta1": "浏览服务", "hero-cta2": "请求支援",
+      "hero-trust-1": "经认证的避难所无需预付", "hero-trust-2": "所有服务均含后续跟进",
+      "hero-card-title": "热门服务",
+      "hero-card-1": "杏仁水与食物配给", "hero-card-2": "个人防护套装",
+      "hero-card-3": "防御与安全课程", "hero-card-4": "保镖与护卫服务",
+      "hero-badge-1": "有货", "hero-badge-2": "已认证", "hero-badge-3": "每周开课", "hero-badge-4": "随叫随到",
+      "hero-note": "示例概览——完整目录可索取。",
+      "stat-1": "服务过的流浪者", "stat-2": "服务成功率", "stat-3": "覆盖层级", "stat-4": "支援热线",
+      "sec-services-eyebrow": "服务", "sec-services-title": "流浪者所需，一应俱全",
+      "sec-services-sub": "五条服务线，一份请求表单。价格事先报清——绝无意外。",
+      "svc1-t": "生存物资", "svc1-d": "日常生活必需品，送到你的避难所或前哨。",
+      "svc1-1": "杏仁水与食物配给", "svc1-2": "衣物、寝具与卫生套装", "svc1-3": "基础药品与急救用品", "svc1-link": "申请物资",
+      "svc2-t": "防御装备", "svc2-d": "个人与社区防护装备，负责任发放。",
+      "svc2-1": "枪械、弹药与盾牌", "svc2-2": "防具、路障与前哨套装", "svc2-3": "每次购买附安全讲解", "svc2-link": "申请装备",
+      "svc3-t": "训练课程", "svc3-d": "让你和同伴保持安全的实用技能。",
+      "svc3-1": "实体规避与安全行动", "svc3-2": "路障、前哨防御与急救", "svc3-3": "枪械安全与操作", "svc3-link": "查看课表",
+      "svc4-t": "护卫与保镖", "svc4-d": "路线危险时，训练有素的队员在你身边。",
+      "svc4-1": "个人保镖服务", "svc4-2": "远征与补给线护卫", "svc4-3": "前哨与车队安保", "svc4-link": "雇佣护卫",
+      "svc5-t": "定制服务", "svc5-d": "其他任何需求——只要能让人安全生活，我们都能帮忙。",
+      "svc5-1": "侦察与路线勘察", "svc5-2": "疏散与转移支援", "svc5-3": "避难所、中继与人道援助", "svc5-link": "联系我们",
+      "svc6-t": "拿不定主意？", "svc6-d": "告诉我们你的情况——我们会推荐合适的服务与价格。",
+      "svc6-1": "免费评估，无义务", "svc6-2": "一小时内响应", "svc6-3": "我们讲你所在层级的语言", "svc6-link": "获取报价",
+      "sec-how-eyebrow": "合作流程", "sec-how-title": "从请求到交付，只需四步",
+      "sec-how-sub": "流程简单，没有小字条款。大多数请求一小时内得到答复。",
+      "step1-t": "联系我们", "step1-d": "无线电、终端或请求表单——哪种方便用哪种。",
+      "step2-t": "评估", "step2-d": "我们免费评估你的需求、位置与风险等级。",
+      "step3-t": "指派", "step3-d": "你获得明确报价与匹配你情况的团队。",
+      "step4-t": "交付", "step4-d": "按计划交付服务，并含后续跟进。",
+      "sec-why-eyebrow": "为什么选 B.M.F", "sec-why-title": "被流浪者信赖，而非畏惧",
+      "sec-why-sub": "我们出售服务，而非威慑。以下是你可依赖的承诺。",
+      "why1-t": "公平透明", "why1-d": "承诺前先给明确报价。认证避难所免费获得生活必需品。",
+      "why2-t": "响应迅速", "why2-d": "分队驻扎于 9+ 个宜居层级，全天候待命。",
+      "why3-t": "训练有素", "why3-d": "认证操作员，88.7% 服务成功率，以及始终如一的关怀承诺。",
+      "sec-faq-eyebrow": "常见问题", "sec-faq-title": "常见问题解答",
+      "faq1q": "任何流浪者都能使用这些服务吗？", "faq1a": "可以。无论层级、阵营或出身，每位流浪者都可以请求我们的服务。经认证的避难所与定居点可免费获得基本生存物资。",
+      "faq2q": "需要提前付款吗？", "faq2a": "不需要。免费评估后你会收到书面报价，交付时付款，可用杏仁水、以物易物或劳务抵偿。",
+      "faq3q": "你们能到我的层级作业吗？", "faq3a": "我们在 9+ 个宜居层级设有常驻点，并向更多层级开设定时路线。如果您的层级不在路线上，我们会如实告知并协助规划替代方案。",
+      "faq4q": "你们把武器卖给任何人吗？", "faq4a": "防御装备负责任发放：始终附安全讲解，且不向已知侵害其他流浪者的团体提供装备。我们的目标是保护，而非升级冲突。",
+      "faq5q": "响应有多快？", "faq5a": "全天候一小时内首次响应。安全区域的紧急护卫任务目标为 30 分钟内到达。",
+      "pricing-eyebrow": "价格", "pricing-title": "简单定价，诚实的条款",
+      "pricing-sub": "按次付费，或加入保障计划省更多。价格以杏仁水（AW）计价。",
+      "pricing-mode-per": "按次服务", "pricing-mode-plan": "保障计划",
+      "p-per": "每次交付", "p-plan": "每月",
+      "plan1-name": "基础方案", "plan1-desc": "面向个人与小避难所的日常必需品与基础防护。",
+      "plan1-f1": "杏仁水与食物配给", "plan1-f2": "衣物与卫生套装", "plan1-f3": "基础急救包", "plan1-f4": "每月安全讲解",
+      "plan2-name": "标准方案", "plan2-desc": "物资 + 防御装备 + 训练课程，适合社区与定居点。",
+      "plan2-f1": "包含基础方案全部内容", "plan2-f2": "防御装备与防具", "plan2-f3": "每月两节训练课程", "plan2-f4": "优先响应通道",
+      "plan3-name": "尊享方案", "plan3-desc": "全包守护：物资、装备、课程与贴身护卫。",
+      "plan3-f1": "包含标准方案全部内容", "plan3-f2": "24/7 专属护卫", "plan3-f3": "无限次训练课程", "plan3-f4": "专属联络官",
+      "plan-badge": "最受欢迎", "plan-cta": "选择方案", "pricing-save-note": "保障计划相比按次服务约节省 25%。",
+      "cta-title": "随时为您待命。", "cta-p": "告诉我们你在哪里、需要什么——剩下的交给我们。免费评估、明确报价、无任何义务。",
+      "cta-1": "请求支援", "cta-2": "浏览服务",
+      "contact-eyebrow": "联系", "contact-title": "让我们帮助您",
+      "contact-p": "一份请求表单即可触达最近的 B.M.F 分队，我们全天候一小时内回复。",
+      "contact-1a": "无线电热线", "contact-1b": "— 频率 141.7 MHz，覆盖所有宜居层级",
+      "contact-2a": "最近的前哨站", "contact-2b": "— 寻找 B.M.F 服务标识",
+      "contact-3a": "认证避难所", "contact-3b": "— 免费获得生存必需品",
+      "form-title": "请求支援", "form-note-top": "示例表单——请接入你的受理后端。",
+      "form-name-label": "姓名 / 呼号", "form-name-ph": "例如 流浪者 K-117",
+      "form-level-label": "当前层级", "form-level-ph": "选择你的层级…",
+      "form-level-0": "层级 0 — 大厅", "form-level-1": "层级 1 — 宜居区",
+      "form-level-2": "层级 2 — 管道梦魇", "form-level-3": "层级 3 — 电站", "form-level-other": "其他 / 未知",
+      "form-need-label": "你需要什么？", "form-need-ph": "选择一项服务…",
+      "form-need-1": "生存物资", "form-need-2": "防御装备", "form-need-3": "训练课程",
+      "form-need-4": "护卫 / 保镖", "form-need-5": "定制请求",
+      "form-msg-label": "详情", "form-msg-ph": "情况、位置、紧急程度…",
+      "form-submit": "发送请求", "form-note": "演示模板——不会传输任何数据。",
+      "form-ok-1": "请求已收到。", "form-ok-2": "最近的单位将在一小时内回复。",
+      "foot-about": "为后室居民提供平民服务——必需品、防护、训练与护卫。条款清晰、价格公道、响应迅速。",
+      "foot-h1": "服务", "foot-l1": "生存物资", "foot-l2": "防御装备", "foot-l3": "训练课程", "foot-l4": "护卫与保镖",
+      "foot-h2": "B.M.F", "foot-l5": "合作流程", "foot-l6": "为什么选我们", "foot-l7": "常见问题", "foot-l8": "请求支援",
+      "foot-copy": "© 2025 B.M.F — 后室军事力量。模板。",
+      "foot-disc": "虚构组织，灵感来自 "
+    }
+  };
+  var langBtns = document.querySelectorAll('.lang-btn');
+  function applyLang(lang, animate) {
+    var dict = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-ph');
+      if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+    });
+    langBtns.forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (animate && !reducedMotion) {
+      var main = document.getElementById('top');
+      if (main) {
+        main.style.transition = 'opacity 500ms var(--ease)';
+        main.style.opacity = '0';
+        window.setTimeout(function () { main.style.opacity = '1'; }, 80);
+      }
+    }
+    try { localStorage.setItem('bmf-lang', lang); } catch (e) {}
+  }
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang'), true); });
+  });
+  var savedLang = null;
+  try { savedLang = localStorage.getItem('bmf-lang'); } catch (e) {}
+  applyLang(savedLang === 'zh' ? 'zh' : 'en', false);
+
+  // ---------- Pricing mode toggle ----------
+  var priceBtns = document.querySelectorAll('.price-toggle-btn');
+  function applyPricing(mode) {
+    var nums = document.querySelectorAll('.price-num');
+    nums.forEach(function (el) {
+      el.classList.add('price-swap');
+    });
+    window.setTimeout(function () {
+      nums.forEach(function (el) {
+        el.textContent = el.getAttribute('data-' + mode);
+        el.classList.remove('price-swap');
+      });
+    }, 260);
+    document.querySelectorAll('.plan-price .per-period').forEach(function (el) {
+      el.classList.toggle('no', mode !== 'per');
+    });
+    document.querySelectorAll('.plan-price .plan-period').forEach(function (el) {
+      el.classList.toggle('show', mode === 'plan');
+    });
+    priceBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+    });
+  }
+  priceBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyPricing(b.getAttribute('data-mode')); });
+  });
+
+  // Sample form
+  var form = document.getElementById('supportForm');
+  var formOk = document.getElementById('formOk');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    if (!name) { document.getElementById('f-name').focus(); return; }
+    form.style.display = 'none';
+    formOk.classList.add('show');
+    formOk.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
+</script>
+</body>
+</html>
